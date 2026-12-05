@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RUS TILIM</title>
+<title>Di Play</title>
+<link rel="icon" href="icon.png">
 <style>
 /* VOICE occasion for children, calm enough for a PhD committee
    IDEA the Russian primer (букварь): vowels red, consonants blue, letter blocks
@@ -26,7 +27,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin-inline:auto}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px)}
 .logo{display:flex;gap:4px;align-items:center;text-decoration:none;font-weight:900;font-size:20px;margin-right:auto}
-.logo i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:#fff;font-size:17px}
+.logo{gap:10px}.logo img{border-radius:50%;background:#fff;object-fit:cover}
 .nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav a{text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px}
 .nav a.on{background:var(--ink);color:var(--bg)}
@@ -43,7 +44,7 @@ a{color:inherit}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
 .hero .uz{color:#5b4a10}
 .hero .btn.ghost{color:#151a3a;box-shadow:inset 0 0 0 2px #151a3a}
-#pic svg{width:100%;height:auto;display:block}
+#pic img{width:100%;height:auto;display:block;background:#fff;border-radius:28px;box-shadow:0 0 0 6px rgba(255,255,255,.55)}
 .sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .mod{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:18px 18px 16px;border:1px solid var(--line)}
@@ -148,9 +149,10 @@ audio{width:100%;max-width:360px;margin-top:6px}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#home"><i class="c">R</i><i class="v">U</i><i class="c">S</i>&nbsp;TILIM</a>
+  <a class="logo" href="#home"><img src="icon.png" alt="" width="40" height="40">Di Play</a>
   <nav class="nav">
     <a href="#home" data-n="home">Главная</a>
+    <a href="#program" data-n="program">Программа</a>
     <a href="#student" data-n="student">Ученик</a>
     <a href="#teacher" data-n="teacher">Учитель</a>
     <a href="#admin" data-n="admin">Администратор</a>
@@ -162,21 +164,21 @@ audio{width:100%;max-width:360px;margin-top:6px}
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1>RUS TILIM — русский язык для 2 класса узбекских школ</h1>
+      <h1>Di Play — русский язык для 2 класса узбекских школ</h1>
       <p class="lead">Цифровой помощник к школьному учебнику и рабочей тетради для детей, которые изучают русский как второй язык, в том числе с нуля: чтение, аудиокниги, словарь, игры, говорение и письмо. Учитель назначает задания и видит прогресс каждого ученика.</p>
-      <p class="uz">Rus tilini o'rganish uchun interaktiv ta'lim platformasi</p>
+      <p class="uz">Rus tilini o'rganish uchun interaktiv ta'lim platformasi. Учись. Играй. Развивайся!</p>
       <div class="row">
         <a class="btn dark" href="#student">Войти как ученик</a>
         <a class="btn red" href="#teacher">Войти как учитель</a>
         <a class="btn ghost" href="#admin">Администратор</a>
       </div>
     </div>
-    <div id="pic" aria-hidden="true"></div>
+    <div id="pic"><img src="logo.jpg" alt="Di Play — русский язык. Учись. Играй. Развивайся!" width="960" height="640"></div>
   </div>
 </section>
 <section class="band" id="modules">
   <div class="wrap">
-    <div class="sec-h"><h2>Учебные модули</h2><span class="uz">O'quv modullari</span></div>
+    <div class="sec-h"><h2>Тренажёры навыков</h2><span class="uz">Ko'nikma trenajyorlari</span></div>
     <div class="mods" id="modlist"></div>
   </div>
 </section>
@@ -195,7 +197,7 @@ audio{width:100%;max-width:360px;margin-top:6px}
 <section class="band">
   <div class="wrap cols3">
     <div class="panel"><h3>Только 2 класс</h3>Школы с узбекским языком обучения. Ученики класса разделены на 1-ю и 2-ю группы.</div>
-    <div class="panel"><h3>Рядом с учебником</h3>Темы и их порядок будут разложены по учебной программе 2 класса, с упражнениями из учебника и рабочей тетради.</div>
+    <div class="panel"><h3>По школьной программе</h3>Все 68 уроков программы 2 класса (РКИ, базовый уровень) разложены по четвертям и темам в том же порядке, что и в школе. <a href="#program">Открыть программу →</a></div>
     <div class="panel"><h3>Классная и домашняя работа</h3>Каждая тема дополняется играми, чтением, аудированием и письмом — в тетради с фото для учителя.</div>
   </div>
 </section>
@@ -226,7 +228,7 @@ audio{width:100%;max-width:360px;margin-top:6px}
 
 <footer class="band foot">
   <div class="wrap row" style="justify-content:space-between">
-    <span>RUS TILIM · авторский прототип платформы к защите PhD. Все имена и результаты — демонстрационные.</span>
+    <span>Di Play · авторский прототип платформы к защите PhD. Все имена и результаты — демонстрационные.</span>
     <span class="row"><label class="f">Голос учителя<select id="voice"></select></label><button class="btn ghost" id="vtest">Проверить голос</button><button class="btn ghost" id="reset">Сбросить демо-данные</button></span>
   </div>
 </footer>
@@ -272,15 +274,58 @@ const GRAM=['Мама читает книгу.','Кот пьёт молоко.',
 const WRITE=[['кот','к_т','о'],['рыба','р_ба','ы'],['мама','м_ма','а'],['птица','пт_ца','и'],['книга','кн_га','и'],['собака','с_бака','о']];
 const SPEAK=['У меня есть кот.','Я люблю читать книги.','Сегодня хорошая погода.','Мама и папа дома.'];
 const FW=['КОТ','РЫБА','ПТИЦА','КОРОВА','СОБАКА','ЛОШАДЬ'];
+/* ---------- school program: 2nd grade, Russian as a second language (68 lessons) ---------- */
+const T=(id,q,les,n,words,gt,gram)=>({id,q,les,n,words:words.split(';').map(x=>x.split(':')),gt,gram:gram.split(';').map(x=>x.split('|'))});
+const TOP=[
+T('znak',1,'1–2','Знакомство',"мальчик:👦:o'g'il bola;девочка:👧:qiz bola;учитель:🧑‍🏫:o'qituvchi;друг:🤝:do'st;мама:👩:ona;папа:👨:ota",'Как сказать?',"Учителю говорят: «___!»|Здравствуйте|Привет|Пока;Другу говорят: «___!»|Привет|Здравствуйте|Спасибо;Когда уходят, говорят: «___!»|До свидания|Здравствуйте|Привет;Как ___ зовут?|тебя|ты|твой;___ зовут Азиз.|Меня|Я|Мой"),
+T('kto',1,'3–4','Кто это?',"мама:👩:ona;папа:👨:ota;брат:👦:aka, uka;сестра:👧:opa, singil;бабушка:👵:buvi;дедушка:👴:bobo",'Вот он, вот она, вот они',"Где мама? Вот ___.|она|он|оно;Где папа? Вот ___.|он|она|они;Где бабушка? Вот ___.|она|он|оно;Где брат? Вот ___.|он|она|они;Где дети? Вот ___.|они|он|она;Где дедушка? Вот ___.|он|она|оно"),
+T('chto',1,'5–6','Что это?',"стул:🪑:stul;окно:🪟:deraza;дверь:🚪:eshik;книга:📕:kitob;часы:⏰:soat;лампа:💡:chiroq;мяч:⚽:koptok",'Кто это? Что это?',"___ это? — Это кот.|Кто|Что;___ это? — Это книга.|Что|Кто;___ это? — Это мальчик.|Кто|Что;___ это? — Это окно.|Что|Кто;___ это? — Это учитель.|Кто|Что;___ это? — Это стул.|Что|Кто"),
+T('ucheb',1,'8–10','Учебные принадлежности',"ручка:🖊️:ruchka;карандаш:✏️:qalam;линейка:📏:chizg'ich;тетрадь:📓:daftar;учебник:📘:darslik;портфель:🎒:portfel;ножницы:✂️:qaychi;краски:🎨:bo'yoqlar",'Мой, моя, моё, мои',"Это ___ карандаш.|мой|моя|моё;Это ___ линейка.|моя|мой|мои;Это ___ тетрадь.|моя|мой|моё;Это ___ краски.|мои|моя|мой;Это ___ окно.|моё|моя|мой;Это ___ ручка?|твоя|твой|твоё;Это ___ учебник?|твой|твоя|твои"),
+T('shkola',1,'11–12','Чему мы учимся в школе?',"читать:📖:o'qimoq;писать:✍️:yozmoq;слушать:👂:tinglamoq;рисовать:🖍️:rasm chizmoq;считать:🔢:sanamoq;петь:🎤:kuylamoq",'Читаю, читаешь, читает',"Я чита___.|ю|ешь|ет;Ты чита___.|ешь|ю|ем;Он чита___.|ет|ют|ешь;Мы слуша___.|ем|ет|ете;Вы слуша___.|ете|ем|ют;Они слуша___.|ют|ет|ем;Я пиш___.|у|ешь|ут;Они пиш___.|ут|ет|у"),
+T('mnogo',1,'13–15','Один или много?',"книга:📕:kitob;книги:📚:kitoblar;мяч:⚽:koptok;мячи:⚽⚽:koptoklar;яблоко:🍎:olma;яблоки:🍎🍎:olmalar;кот:🐱:mushuk;коты:🐱🐱:mushuklar",'Ы, И или А?',"стол — стол___|ы|и;парта — парт___|ы|и;шкаф — шкаф___|ы|и;ручка — ручк___|и|ы;книга — книг___|и|ы;мальчик — мальчик___|и|ы;окно — окн___|а|ы|и;письмо — письм___|а|и|ы"),
+T('let',1,'16–17','Сколько тебе лет?',"один:1️⃣:bir;два:2️⃣:ikki;три:3️⃣:uch;четыре:4️⃣:to'rt;пять:5️⃣:besh;шесть:6️⃣:olti;семь:7️⃣:yetti;восемь:8️⃣:sakkiz;девять:9️⃣:to'qqiz;десять:🔟:o'n",'Один, одна, одно. Два или две',"___ пенал|один|одна|одно;___ книга|одна|один|одно;___ яйцо|одно|одна|один;___ тетрадь|одна|один|одно;___ книги|две|два;___ карандаша|два|две;___ тетради|две|два;Мне восемь ___.|лет|год|года"),
+T('semya',2,'19–20','Я и моя семья',"мама:👩:ona;папа:👨:ota;бабушка:👵:buvi;дедушка:👴:bobo;брат:👦:aka, uka;сестра:👧:opa, singil;врач:🧑‍⚕️:shifokor;семья:👨‍👩‍👧:oila",'Год, года или лет',"1 ___|год|года|лет;2 ___|года|год|лет;3 ___|года|лет|год;5 ___|лет|года|год;4 ___|года|лет|год;8 ___|лет|год|года;У меня есть ___.|брат|брата|брату"),
+T('komnata',2,'21–22','В комнате',"диван:🛋️:divan;кровать:🛏️:karavot;стул:🪑:stul;лампа:💡:chiroq;ваза:🏺:guldon;телевизор:📺:televizor;книги:📚:kitoblar;окно:🪟:deraza",'В или на?',"Ваза ___ столе.|на|в;Книги ___ полке.|на|в;Телевизор ___ комнате.|в|на;Цветы ___ вазе.|в|на;Девочка сидит ___ диване.|на|в;Кот спит ___ кровати.|на|в"),
+T('dom',2,'23–24','Наш дом',"дом:🏠:uy;сад:🌳:bog';цветы:🌷:gullar;кухня:🍳:oshxona;дверь:🚪:eshik;ключ:🔑:kalit;окно:🪟:deraza",'Помогать, собирать',"Я помога___.|ю|ешь|ет;Ты помога___.|ешь|ю|ют;Он помога___.|ет|ем|ют;Мы собира___ яблоки.|ем|ет|ют;Вы собира___ цветы.|ете|ем|ют;Они собира___ вишню.|ют|ет|ем"),
+T('delaet',2,'25–26','Кто что делает?',"бегать:🏃:yugurmoq;прыгать:🤸:sakramoq;играть:🧸:o'ynamoq;рисовать:🖍️:rasm chizmoq;плавать:🏊:suzmoq;танцевать:💃:raqs tushmoq",'Кто что делает?',"Я ___ в мяч.|играю|играет|играешь;Ты ___ быстро.|бегаешь|бегаю|бегают;Он ___ высоко.|прыгает|прыгаю|прыгаем;Мы ___ картину.|рисуем|рисует|рисуют;Они ___ в бассейне.|плавают|плавает|плаваем;Она ___ плавать.|умеет|умею|умеешь"),
+T('mama',2,'27','Помогаем маме',"убирать:🧹:yig'ishtirmoq;мыть посуду:🍽️:idish yuvmoq;готовить:🍲:ovqat pishirmoq;стирать:🧺:kir yuvmoq;поливать цветы:🪴:gullarni sug'ormoq;покупать хлеб:🍞:non sotib olmoq",'Помогаем маме',"Я ___ маме.|помогаю|помогает|помогаем;Мы ___ комнату.|убираем|убирает|убираю;Сестра ___ посуду.|моет|мою|моют;Папа ___ хлеб.|покупает|покупаю|покупают;Мама ___ обед.|готовит|готовлю|готовят"),
+T('cirk',2,'28','В цирке',"клоун:🤡:masxaraboz;слон:🐘:fil;медведь:🐻:ayiq;тигр:🐯:yo'lbars;обезьяна:🐒:maymun;лошадь:🐴:ot;фокусник:🎩:fokuschi",'Ест или есть?',"Слон ___ яблоко.|ест|есть;У клоуна ___ шар.|есть|ест;Обезьяна ___ банан.|ест|есть;В цирке ___ тигр.|есть|ест;Медведь ___ мёд.|ест|есть;Клоун ___ в цирке.|выступает|выступают|выступаю"),
+T('tanec',2,'29–30','Мы танцуем и поём',"танцевать:💃:raqs tushmoq;петь:🎤:kuylamoq;музыка:🎵:musiqa;барабан:🥁:baraban;гитара:🎸:gitara;скрипка:🎻:skripka;пианино:🎹:pianino",'Петь, танцевать',"Я ___ песню.|пою|поёт|поют;Ты ___ громко.|поёшь|пою|поём;Мы ___ вместе.|поём|поёт|пою;Они ___ песню.|поют|поёт|поём;Я ___.|танцую|танцует|танцуют;Она ___ красиво.|танцует|танцую|танцуем"),
+T('telo',3,'33–34','Части тела человека',"глаз:👁️:ko'z;ухо:👂:quloq;нос:👃:burun;рот:👄:og'iz;рука:✋:qo'l;нога:🦵:oyoq;зуб:🦷:tish",'Один или много?',"рука — ___|руки|руку|рукы;нога — ___|ноги|ногы|ногу;глаз — ___|глаза|глазы|глазов;ухо — ___|уши|ухи|ухо;зуб — ___|зубы|зуби|зуба;У меня болит ___.|голова|голову|головы"),
+T('rezhim',3,'35–36','Режим дня',"утро:🌅:ertalab;день:☀️:kunduz;вечер:🌆:kechqurun;ночь:🌙:tun;завтрак:🥣:nonushta;спать:😴:uxlamoq;вставать:⏰:turmoq",'Утром, днём, вечером, ночью',"Я завтракаю ___.|утром|ночью|вечером;Я сплю ___.|ночью|утром|днём;Я обедаю ___.|днём|ночью|утром;Я ужинаю ___.|вечером|утром|днём;Я ___ в семь часов.|встаю|встаёт|встают;Он ___ рано.|встаёт|встаю|встают"),
+T('umyv',3,'37–38','Надо, надо умываться',"мыло:🧼:sovun;зубная щётка:🪥:tish cho'tkasi;вода:💧:suv;душ:🚿:dush;ванна:🛁:vanna;руки:🙌:qo'llar",'Мыть, умываться',"Я ___ руки.|мою|моет|моют;Ты ___ руки.|моешь|мою|моем;Он ___ лицо.|моет|мою|моют;Мы ___ руки с мылом.|моем|моет|моют;Они ___ утром.|умываются|умывается|умываюсь;Я ___ утром.|умываюсь|умывается|умываются"),
+T('cveta',3,'39–40','Цвета',"красный:🔴:qizil;синий:🔵:ko'k;жёлтый:🟡:sariq;зелёный:🟢:yashil;белый:⚪:oq;чёрный:⚫:qora;оранжевый:🟠:to'q sariq;коричневый:🟤:jigarrang;фиолетовый:🟣:binafsha",'Какой? Какая? Какое? Какие?',"красн___ мяч|ый|ая|ое;красн___ ручка|ая|ый|ые;красн___ яблоко|ое|ая|ый;красн___ цветы|ые|ое|ая;син___ море|ее|ий|яя;___ шар? — Синий.|Какой|Какая|Какое"),
+T('odezhda',3,'41–42','Одежда и обувь',"рубашка:👔:ko'ylak;платье:👗:ko'ylak (qizlar);брюки:👖:shim;футболка:👕:futbolka;куртка:🧥:kurtka;кепка:🧢:kepka;носки:🧦:paypoq;туфли:👞:tufli;сапоги:👢:etik;кроссовки:👟:krossovka",'Какого цвета?',"бел___ футболка|ая|ый|ое;син___ брюки|ие|ий|яя;красн___ платье|ое|ая|ый;чёрн___ туфли|ые|ый|ая;жёлт___ шарф|ый|ая|ое"),
+T('ovoshi',3,'43–44','Овощи и фрукты',"яблоко:🍎:olma;груша:🍐:nok;виноград:🍇:uzum;арбуз:🍉:tarvuz;морковь:🥕:sabzi;помидор:🍅:pomidor;огурец:🥒:bodring;картофель:🥔:kartoshka;лук:🧅:piyoz",'Наш, наша, наше, наши',"___ сад|наш|наша|наше;___ дыня|наша|наш|наши;___ яблоко|наше|наша|наш;___ помидоры|наши|наш|наша;___ морковь|наша|наш|наше;Яблоко — это ___.|фрукт|овощ;Морковь — это ___.|овощ|фрукт"),
+T('maslen',3,'47','Масленица',"блины:🥞:quymoq;солнце:☀️:quyosh;весна:🌸:bahor;зима:❄️:qish;праздник:🎉:bayram;санки:🛷:chana",'Встречать, провожать',"Мы ___ весну.|встречаем|встречает|встречают;Они ___ весну.|встречают|встречаем|встречаю;Я ___ гостей.|встречаю|встречает|встречают;Мы ___ зиму.|провожаем|провожает|провожают;Мама печёт ___.|блины|блин|блинов"),
+T('mamin',3,'48','Мамин праздник',"цветы:💐:gullar;открытка:💌:tabriknoma;подарок:🎁:sovg'a;торт:🎂:tort;мама:👩:ona;бабушка:👵:buvi",'Поздравляем маму',"Я ___ маму.|поздравляю|поздравляет|поздравляют;Мы ___ бабушку.|поздравляем|поздравляю|поздравляет;Я дарю маме ___.|цветы|цветов|цветам;8 Марта — это мамин ___.|праздник|праздника|праздники"),
+T('navruz',3,'49–50','Навруз',"сумаляк:🥣:sumalak;плов:🍛:osh;самса:🥟:somsa;весна:🌸:bahor;праздник:🎉:bayram;солнце:☀️:quyosh",'Готовить',"Мама ___ сумаляк.|готовит|готовлю|готовят;Я ___ салат.|готовлю|готовит|готовим;Мы ___ плов.|готовим|готовит|готовлю;Они ___ самсу.|готовят|готовит|готовим;Навруз празднуют ___.|весной|зимой|осенью"),
+T('kosmos',3,'51','Космос',"ракета:🚀:raketa;планета:🪐:sayyora;звезда:⭐:yulduz;луна:🌙:oy;солнце:☀️:quyosh;космонавт:🧑‍🚀:kosmonavt;Земля:🌍:Yer",'Один или много?',"звезда — ___|звёзды|звёзд|звезда;планета — ___|планеты|планети|планет;ракета — ___|ракеты|ракети|ракет;космонавт — ___|космонавты|космонавти|космонавта;Мы живём на планете ___.|Земля|Луна|Солнце"),
+T('domzhiv',4,'53–54','Домашние животные и птицы',"корова:🐮:sigir;лошадь:🐴:ot;овца:🐑:qo'y;коза:🐐:echki;кошка:🐱:mushuk;собака:🐶:it;курица:🐔:tovuq;утка:🦆:o'rdak;петух:🐓:xo'roz",'Кто что даёт?',"Корова даёт ___.|молоко|яйца|шерсть;Курица даёт ___.|яйца|молоко|шерсть;Овца даёт ___.|шерсть|яйца|мёд;Собака ___ дом.|охраняет|даёт|ест;Утка — это ___.|птица|зверь"),
+T('dikie',4,'55–56','Дикие животные и птицы',"лев:🦁:sher;жираф:🦒:jirafa;зебра:🦓:zebra;слон:🐘:fil;медведь:🐻:ayiq;волк:🐺:bo'ri;лиса:🦊:tulki;заяц:🐰:quyon;сова:🦉:boyo'g'li",'Домашние или дикие?',"Корова — ___ животное.|домашнее|дикое;Лев — ___ животное.|дикое|домашнее;Овца — ___ животное.|домашнее|дикое;Жираф — ___ животное.|дикое|домашнее;Лошадь — ___ животное.|домашнее|дикое;Волк — ___ животное.|дикое|домашнее"),
+T('les',4,'57','В лесу',"дерево:🌲:daraxt;гриб:🍄:qo'ziqorin;ёжик:🦔:tipratikan;белка:🐿️:olmaxon;медведь:🐻:ayiq;лиса:🦊:tulki;ягоды:🍓:rezavorlar",'В, на, за, под',"Белка сидит ___ дереве.|на|под|в;Гриб растёт ___ деревом.|под|на|в;Медведь живёт ___ лесу.|в|на|под;Лиса прячется ___ деревом.|за|на|в;Птица сидит ___ ветке.|на|под|за"),
+T('teremok',4,'58','Русская сказка «Теремок»',"мышка:🐭:sichqon;лягушка:🐸:qurbaqa;заяц:🐰:quyon;лиса:🦊:tulki;волк:🐺:bo'ri;медведь:🐻:ayiq;теремок:🏠:kulba",'Вопросы по сказке',"Кто первым нашёл теремок?|мышка|медведь|лиса;Кто пришёл вторым?|лягушка|волк|заяц;Кто сломал теремок?|медведь|мышка|заяц;Кто пришёл перед медведем?|волк|мышка|лягушка"),
+T('skorpion',4,'59–60','Узбекская сказка «Скорпион и черепаха»',"скорпион:🦂:chayon;черепаха:🐢:toshbaqa;река:🌊:daryo;берег:🏖️:qirg'oq;друг:🤝:do'st",'Вопросы по сказке',"Кто перевозил друга через реку?|черепаха|скорпион|лиса;Черепаха везла ___.|скорпиона|зайца|лису;Они плыли через ___.|реку|лес|гору;Что сделал скорпион на спине черепахи?|ужалил|запел|уснул"),
+T('repka',4,'61–62','Сказка о дружной работе «Репка»',"дед:👴:bobo;бабка:👵:buvi;внучка:👧:nevara qiz;Жучка:🐕:Jo'chka (it);кошка:🐈:mushuk;мышка:🐭:sichqon;репка:🌱:sholg'om",'Вопросы по сказке',"Кто посадил репку?|дед|бабка|внучка;Кого позвал дед?|бабку|внучку|кошку;Кого позвала внучка?|Жучку|кошку|мышку;Кто пришёл последним?|мышка|кошка|Жучка;Вытянули репку?|да|нет"),
+T('uzb',4,'63–64','Я живу в Узбекистане',"страна:🗺️:mamlakat;город:🏙️:shahar;горы:⛰️:tog'lar;дыня:🍈:qovun;плов:🍛:osh;школа:🏫:maktab",'Множественное число',"город — ___|города|городы|городов;гора — ___|горы|гори|гор;школа — ___|школы|школи|школ;дом — ___|дома|домы|дом;Я живу в ___.|Узбекистане|Узбекистан|Узбекистана"),
+T('tashkent',4,'65','Столица Ташкент',"метро:🚇:metro;телебашня:🗼:teleminora;парк:🌳:bog';автобус:🚌:avtobus;музей:🏛️:muzey;театр:🎭:teatr;улица:🛣️:ko'cha",'Жить',"Я ___ в Ташкенте.|живу|живёт|живут;Ты ___ в Ташкенте?|живёшь|живу|живём;Он ___ в Самарканде.|живёт|живу|живут;Мы ___ в Узбекистане.|живём|живёт|живут;Они ___ в Бухаре.|живут|живёт|живу;Столица Узбекистана — ___.|Ташкент|Самарканд|Хива"),
+T('goroda',4,'66–67','Города Узбекистана',"город:🏙️:shahar;мечеть:🕌:masjid;крепость:🏰:qal'a;базар:🛍️:bozor;поезд:🚆:poyezd;самолёт:✈️:samolyot",'Города и «твой»',"Регистан находится в ___.|Самарканде|Хиве|Ташкенте;Ичан-Кала находится в ___.|Хиве|Бухаре|Ташкенте;Это ___ город?|твой|твоя|твоё;Это ___ улица?|твоя|твой|твои;Самарканд, Бухара, Хива — это ___.|города|город|городу")];
+const REV={1:'7, 18',2:'31–32',3:'45–46, 52',4:'68'};
+[1,2,3,4].forEach(q=>{const ts=TOP.filter(t=>t.q===q),seen=new Set(),words=[];
+ ts.forEach(t=>t.words.slice(0,3).forEach(w=>{if(!seen.has(w[1])){seen.add(w[1]);words.push(w)}}));
+ const at=TOP.indexOf(ts[ts.length-1])+1;
+ TOP.splice(at,0,{id:'p'+q,q,les:REV[q],n:`Повторение: ${q} четверть`,words,gt:'Повторяем грамматику четверти',gram:ts.map(t=>t.gram[0])})});
+const topicOf=id=>TOP.find(t=>t.id===id);
+
 const STUD=[['s1','Азиз К.','1 группа'],['s2','Мадина Р.','1 группа'],['s3','Жасур Т.','1 группа'],['s4','Нилуфар А.','1 группа'],['s5','Бобур С.','1 группа'],['s6','Севара Х.','1 группа'],['s7','Дильноза М.','2 группа'],['s8','Тимур Ю.','2 группа'],['s9','Камила Ш.','2 группа'],['s10','Рустам Н.','2 группа']];
 const MAXOF={read:8,vocab:6,listen:6,filword:6,story:4,grammar:5,write:6};
 
 /* ---------- demo state ---------- */
-const KEY='rustilim-demo-v2';
+const KEY='rustilim-demo-v3';
 function seed(){
  let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
- const s={v:2,me:'s1',cls:'1 группа',rating:true,students:STUD.map(([id,name,cls])=>({id,name,cls})),results:[],reviews:[],
-  tasks:[{id:'t1',mod:'vocab',title:TASKT.vocab,to:'1 группа',due:day(-1),created:day(-4)},{id:'t2',mod:'read',title:TASKT.read,to:'1 группа',due:day(2),created:day(-1)},{id:'t3',mod:'story',title:TASKT.story,to:'1 группа',due:day(3),created:day(0)},{id:'t4',mod:'grammar',title:TASKT.grammar,to:'2 группа',due:day(1),created:day(-2)}]};
+ const s={v:3,me:'s1',cur:'komnata',cls:'1 группа',rating:true,students:STUD.map(([id,name,cls])=>({id,name,cls})),results:[],reviews:[],
+  tasks:[{id:'t1',mod:'vocab',title:TASKT.vocab,to:'1 группа',due:day(-1),created:day(-4)},{id:'t2',mod:'read',title:TASKT.read,to:'1 группа',due:day(2),created:day(-1)},{id:'t3',mod:'story',title:TASKT.story,to:'1 группа',due:day(3),created:day(0)},{id:'t4',mod:'grammar',title:TASKT.grammar,to:'2 группа',due:day(1),created:day(-2)},{id:'t5',mod:'grammar',topic:'komnata',kind:'class',title:'Тема «В комнате»: в или на?',to:'1 группа',due:day(1),created:day(0)},{id:'t6',mod:'photo',topic:'komnata',kind:'home',title:'Тема «В комнате»: рабочая тетрадь (фото)',to:'1 группа',due:day(2),created:day(0)}]};
  const mods=Object.keys(MAXOF);
  s.students.forEach((st,i)=>{
   const skill=.5+rnd()*.42,n=6+Math.floor(rnd()*5);
@@ -292,7 +337,7 @@ function seed(){
  s.reviews=[{id:'r1',sid:'s2',text:'Я люблю читать книги.',heard:'я люблю читать книги',acc:100,conf:91,date:day(-1),status:'new',type:'speak'},{id:'r2',sid:'s4',text:'Сегодня хорошая погода.',heard:'сегодня хороший погода',acc:67,conf:62,date:day(0),status:'new',type:'speak'}];
  return s}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=seed();
+if(!S||S.v!==3)S=seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const me=()=>S.students.find(s=>s.id===S.me)||S.students[0];
 const starsOf=rs=>rs.reduce((a,r)=>a+Math.round(r.score/r.max*3),0);
@@ -326,12 +371,12 @@ function frame(el,id,intro){
  return $('#mb')}
 /* one attempt per exercise: key = homework task, or module (+ topic) for practice */
 let curKey=null;
-const keyOf=(mod,sub='')=>active?'task:'+active:'ex:'+mod+sub;
+const keyOf=(mod,sub='',task=active)=>task?'task:'+task:'ex:'+mod+sub;
 function summary(r,fresh){
  const st=Math.round(r.score/r.max*3),p=pct(r.score,r.max);
  return `<div class="done"><div class="stars">${[0,1,2].map(k=>star(k<st)).join('')}</div><p class="big">${r.score} из ${r.max}</p><p>${fresh?(p>=80?'Отлично! Так держать!':p>=50?'Хорошо!':'Задание выполнено. Посмотри ошибки ниже.'):'Это задание уже выполнено — его делают один раз.'}</p><p class="uz">${fresh?(p>=80?'Ajoyib!':'Bajarildi!'):'Bu vazifa bajarilgan.'}</p>${(r.log||[]).length?`<ul class="sum">${r.log.map(l=>`<li class="${l.ok?'':'x'}">${l.ok?'✓ Верно':'✗ Ошибка'}: <b>${esc(l.q)}</b>${l.ok?'':` — ответ «${esc(l.a)}»${l.c?`, правильно «${esc(l.c)}»`:''}`}</li>`).join('')}</ul>`:''}${fresh&&r.task?'<p class="hwnote">Результат отправлен учителю и уже есть в журнале.</p>':''}<div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="#student">В кабинет</a></div></div>`}
-function locked(box,mod,sub=''){
- curKey=keyOf(mod,sub);
+function locked(box,mod,sub='',task=active){
+ curKey=keyOf(mod,sub,task);
  const r=S.results.find(x=>x.sid===S.me&&x.key===curKey);
  if(r){box.innerHTML=summary(r,false);return true}
  const pend=S.reviews.find(x=>x.sid===S.me&&x.key===curKey&&x.status==='new');
@@ -346,8 +391,8 @@ function runQuiz(box,mod,rounds,kind=''){
  const step=()=>{
   if(i>=rounds.length)return finish(box,mod,score,rounds.length,log);
   const r=rounds[i];
-  box.innerHTML=`<div class="ex"><div class="qhead"><span>${i+1} из ${rounds.length}</span><div class="prog"><i style="width:${i/rounds.length*100}%"></i></div></div><div class="prompt">${r.prompt}</div>${r.say?'<div class="row" style="justify-content:center"><button class="btn ghost" id="rep">Послушать ещё раз</button></div>':''}<div class="opts ${kind}">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.l}</button>`).join('')}</div></div>`;
-  if(r.say){speak(r.say);$('#rep').onclick=()=>speak(r.say)}
+  box.innerHTML=`<div class="ex"><div class="qhead"><span>${i+1} из ${rounds.length}</span><div class="prog"><i style="width:${i/rounds.length*100}%"></i></div></div><div class="prompt">${r.prompt}</div>${r.say?'<div class="row" style="justify-content:center"><button class="btn ghost rep">Послушать ещё раз</button></div>':''}<div class="opts ${kind}">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.l}</button>`).join('')}</div></div>`;
+  if(r.say){speak(r.say);box.querySelector('.rep').onclick=()=>speak(r.say)}
   const btns=box.querySelectorAll('.opt');
   btns.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const o=r.opts[+b.dataset.k];
    const right=r.opts.find(x=>x.ok);log.push({q:r.q||plain(r.prompt),a:plain(o.l),c:plain(right.l),ok:o.ok});
@@ -355,16 +400,14 @@ function runQuiz(box,mod,rounds,kind=''){
    if(r.after)speak(r.after);
    setTimeout(()=>{lock=false;i++;step()},r.after?1300:900)})};
  step()}
-const startOnce=(box,mod,label,fn,sub='')=>{if(!locked(box,mod,sub))startBtn(box,label,fn)};
-const startBtn=(box,label,fn)=>{box.innerHTML=`<div class="row" style="justify-content:center;padding:10px 0"><button class="btn red" id="go">${label}</button></div>`;$('#go').onclick=fn};
+const startOnce=(box,mod,label,fn,sub='',task=active)=>{if(locked(box,mod,sub,task))return;const key=curKey;startBtn(box,label,()=>{curKey=key;active=task;fn()})};
+const startBtn=(box,label,fn)=>{box.innerHTML=`<div class="row" style="justify-content:center;padding:10px 0"><button class="btn red go">${label}</button></div>`;box.querySelector('.go').onclick=fn};
 
 /* ---------- views ---------- */
 function home(el){
  el.appendChild($('#tpl-home').content.cloneNode(true));
  $('#modlist').innerHTML=MODS.map((m,i)=>`<a class="mod" href="#${m.id}"><b class="k${i%3}">${LET[m.id]}</b><h3>${m.n}</h3><p>${m.d}</p></a>`).join('');
- const blk=(x,y,s,l)=>{const col=VOWELS.includes(l)?'var(--red)':'var(--blue)',d=s*.24;
-  return `<g><polygon points="${x},${y} ${x+d},${y-d} ${x+s+d},${y-d} ${x+s},${y}" style="fill:color-mix(in srgb,${col} 55%,#fff)"/><polygon points="${x+s},${y} ${x+s+d},${y-d} ${x+s+d},${y+s-d} ${x+s},${y+s}" style="fill:color-mix(in srgb,${col} 70%,#000)"/><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="6" style="fill:${col}"/><text x="${x+s/2}" y="${y+s*.72}" text-anchor="middle" font-size="${s*.62}" font-weight="900" fill="#fff" font-family="inherit">${l}</text></g>`};
- $('#pic').innerHTML=`<svg viewBox="0 0 520 430"><ellipse cx="250" cy="408" rx="235" ry="16" fill="#151a3a" opacity=".14"/>${blk(30,290,112,'К')}${blk(150,290,112,'О')}${blk(270,290,112,'Т')}${blk(90,170,112,'М')}${blk(210,170,112,'А')}${blk(150,50,112,'Я')}${blk(400,318,84,'Ы')}<g><path d="M330 40h168a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18h-96l-26 26v-26h-46a18 18 0 0 1-18-18V58a18 18 0 0 1 18-18z" fill="#fff"/><text x="415" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#2348d6" font-family="inherit">Привет!</text><text x="415" y="120" text-anchor="middle" font-size="19" font-style="italic" fill="#555c80" font-family="inherit">Salom!</text></g></svg>`}
+}
 
 function student(el){
  const st=me(),rs=S.results.filter(r=>r.sid===st.id),days=new Set(rs.map(r=>r.date));
@@ -376,14 +419,15 @@ function student(el){
   <div><h1>Привет, ${esc(st.name.split(' ')[0])}!</h1><p style="color:#5b4a10;font-style:italic">Salom! Bugun nimani o'rganamiz?</p>
   <label class="f" style="color:#151a3a;max-width:280px">Демо: войти как ученик (2 класс)<select id="who">${S.students.map(s=>`<option value="${s.id}"${s.id===st.id?' selected':''}>${esc(s.name)} · ${s.cls}</option>`).join('')}</select></label></div>
   <div class="kpis" style="color:var(--ink)"><div><b>${starsOf(rs)}</b><span>звёзд</span></div><div><b>${streak}</b><span>дней подряд</span></div><div><b>${rs.length}</b><span>занятий</span></div></div></div></section>
- <section class="band"><div class="wrap"><div class="sec-h"><h2>Мои уроки</h2><span class="uz">Mening darslarim</span></div><div class="tiles">${MODS.map((m,i)=>`<a class="tile k${i%3}" href="#${m.id}">${m.n}<small>${m.uz}</small></a>`).join('')}</div></div></section>
+ <section class="band" style="padding-bottom:0"><div class="wrap"><a class="panel row" href="#t-${S.cur}" style="text-decoration:none;justify-content:space-between;border:2px solid var(--blue)"><span><span class="note">Сейчас по программе · ${topicOf(S.cur).q} четверть, уроки ${topicOf(S.cur).les}</span><br><b style="font-size:26px">${esc(topicOf(S.cur).n)}</b></span><span class="btn">Открыть тему</span></a></div></section>
+ <section class="band"><div class="wrap"><div class="sec-h"><h2>Тренажёры</h2><span class="uz">Mening darslarim</span></div><div class="tiles">${MODS.map((m,i)=>`<a class="tile k${i%3}" href="#${m.id}">${m.n}<small>${m.uz}</small></a>`).join('')}</div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap cols2">
   <div class="panel"><h2>Домашние задания</h2><p class="uz">Uy vazifasi</p>${tasks.length?tasks.map(t=>{const d=rs.filter(r=>r.task===t.id).pop(),pend=S.reviews.some(r=>r.sid===st.id&&r.task===t.id&&r.status==='new');return `<div class="hw"><div><b>${esc(t.title)}</b><br><span class="note">срок ${fmt(t.due)}</span></div>${d?`<span class="tag ok">Готово · ${d.score} из ${d.max}</span>`:pend?'<span class="tag">На проверке у учителя</span>':`<span class="row">${t.due<day(0)?'<span class="tag late">Просрочено</span>':''}<button class="btn" data-task="${t.id}">Начать</button></span>`}</div>`}).join(''):'<p class="note">Заданий пока нет.</p>'}</div>
   <div class="panel"><h2>Мой прогресс</h2>${MODS.filter(m=>m.id!=='speak').map(m=>{const a=modAvg(rs,m.id);return `<div class="bar"><span>${m.n}</span><div class="t"><i style="width:${a||0}%"></i></div><em>${a===null?'—':a+'%'}</em></div>`}).join('')}<div class="badges">${badges.map(([n,on])=>`<span class="${on?'':'off'}">${n}</span>`).join('')}</div></div>
  </div></section>
  <section class="band" style="padding-top:0"><div class="wrap panel"><h2>Рейтинг: 2 класс, ${st.cls}</h2>${S.rating?`<table><tbody>${mates.map((m,i)=>`<tr${m.s.id===st.id?' style="background:color-mix(in srgb,var(--sun) 35%,transparent)"':''}><td class="n" style="width:3em">${i+1}</td><td>${esc(m.s.name)}</td><td class="n">${m.v} ★</td></tr>`).join('')}</tbody></table>`:`<p>Учитель скрыл общий рейтинг. Твой результат: <b>${starsOf(rs)} звёзд</b> — сравнивай себя с собой вчерашним!</p>`}</div></section>`;
  $('#who').onchange=e=>{S.me=e.target.value;save();route()};
- el.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const t=S.tasks.find(x=>x.id===b.dataset.task);pending=t.id;go(t.mod)})}
+ el.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const t=S.tasks.find(x=>x.id===b.dataset.task);pending=t.id;go(t.topic?'t-'+t.topic:t.mod)})}
 
 let ro=null;
 function teacher(el){
@@ -393,11 +437,11 @@ function teacher(el){
  const sel=S.tsel&&studs.some(s=>s.id===S.tsel)?S.tsel:studs[0].id;
  const cellc=v=>v===null?'':v>=80?'p-hi':v<50?'p-lo':'';
  const queue=S.reviews.filter(r=>r.status==='new'&&studs.some(s=>s.id===r.sid));
- el.innerHTML=`<section class="band mhead"><div class="wrap shead"><div><h1>Кабинет учителя</h1><p class="uz">O'qituvchi kabineti</p><label class="f" style="max-width:240px">Группа (2 класс)<select id="cls">${classes.map(c=>`<option${c===cls?' selected':''}>${c}</option>`).join('')}</select></label></div>
+ el.innerHTML=`<section class="band mhead"><div class="wrap shead"><div><h1>Кабинет учителя</h1><p class="uz">O'qituvchi kabineti</p><div class="row"><label class="f" style="max-width:240px">Группа (2 класс)<select id="cls">${classes.map(c=>`<option${c===cls?' selected':''}>${c}</option>`).join('')}</select></label><label class="f" style="max-width:320px">Текущая тема программы<select id="curt">${TOP.map(t=>`<option value="${t.id}"${t.id===S.cur?' selected':''}>${t.q} чтв. · ${esc(t.n)}</option>`).join('')}</select></label></div></div>
   <div class="kpis"><div><b>${studs.length}</b><span>учеников</span></div><div><b>${tasks.length}</b><span>заданий</span></div><div><b>${queue.length}</b><span>на проверку</span></div></div></div></section>
  <section class="band"><div class="wrap cols2">
   <form class="panel" id="assign"><h2>Назначить задание</h2><div style="display:grid;gap:10px">
-   <label class="f">Задание<select id="a-mod">${mods.map(m=>`<option value="${m.id}">${TASKT[m.id]}</option>`).join('')}</select></label>
+   <label class="f">Задание<select id="a-mod">${[1,2,3,4].map(q=>`<optgroup label="${q} четверть — темы программы">${TOP.filter(t=>t.q===q).map(t=>`<option value="c:${t.id}"${t.id===S.cur?' selected':''}>${esc(t.n)}: классная работа</option><option value="h:${t.id}">${esc(t.n)}: рабочая тетрадь (фото)</option>`).join('')}</optgroup>`).join('')}<optgroup label="Тренажёры">${mods.map(m=>`<option value="${m.id}">${TASKT[m.id]}</option>`).join('')}</optgroup></select></label>
    <label class="f">Кому<select id="a-to"><option value="${cls}">Вся ${cls}</option>${studs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
    <label class="f">Срок<input type="date" id="a-due" value="${day(3)}"></label>
    <button class="btn red">Назначить</button></div></form>
@@ -414,7 +458,10 @@ function teacher(el){
  $('#cls').onchange=e=>{S.cls=e.target.value;save();route()};
  $('#ssel').onchange=e=>{S.tsel=e.target.value;save();drawS()};
  $('#rt').onchange=e=>{S.rating=e.target.checked;save()};
- $('#assign').onsubmit=e=>{e.preventDefault();const m=$('#a-mod').value;S.tasks.push({id:'t'+Date.now(),mod:m,title:TASKT[m],to:$('#a-to').value,due:$('#a-due').value||day(3),created:day(0)});save();route()};
+ $('#assign').onsubmit=e=>{e.preventDefault();const v=$('#a-mod').value,base={id:'t'+Date.now(),to:$('#a-to').value,due:$('#a-due').value||day(3),created:day(0)};
+  if(v.includes(':')){const [k,id]=v.split(':'),t=topicOf(id);Object.assign(base,{topic:id,kind:k==='c'?'class':'home',mod:k==='c'?'grammar':'photo',title:`Тема «${t.n}»: ${k==='c'?t.gt.toLowerCase():'рабочая тетрадь (фото)'}`})}else Object.assign(base,{mod:v,title:TASKT[v]});
+  S.tasks.push(base);save();route()};
+ $('#curt').onchange=e=>{S.cur=e.target.value;save();route()};
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!==b.dataset.del);save();route()});
  el.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{S.reviews.find(r=>r.id===b.dataset.rv).status=b.dataset.st;save();route()});
  el.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{const q=S.reviews.find(r=>r.id===b.dataset.gr),g=+b.dataset.g;q.status='ok';q.grade=g;S.results.push({sid:q.sid,mod:'photo',score:g,max:5,date:day(0),task:q.task||null,key:q.key,log:[]});save();route()});
@@ -431,8 +478,8 @@ function teacher(el){
 
 function admin(el){
  const classes=[...new Set(S.students.map(s=>s.cls))];
- const content=[['Буквы алфавита',ALPH.length],['Слоги для чтения',CONS.length*VOW.length],['Слова по слогам',SYLW.length],['Слова словаря',ALLW.length],['Тематические словари',Object.keys(VOC).length],['Аудиокниги',1],['Предложения (грамматика)',GRAM.length],['Задания на письмо',WRITE.length],['Тексты для чтения вслух',SPEAK.length]];
- const stages=[['Анализ программы','Ждём программу 2 класса от автора'],['Методическая модель','После анализа программ'],['Прототип интерфейса','Этот сайт'],['Первая версия (MVP)','Логика показана в прототипе'],['Расширенная диагностика','После проверки на детских голосах'],['Пилотирование','Небольшая группа учеников'],['Масштабирование','Другие школы, затем следующие классы']];
+ const content=[['Темы программы (68 уроков)',TOP.length],['Слова в темах',TOP.reduce((a,t)=>a+t.words.length,0)],['Грамматические задания',TOP.reduce((a,t)=>a+t.gram.length,0)],['Буквы алфавита',ALPH.length],['Слоги для чтения',CONS.length*VOW.length],['Слова по слогам',SYLW.length],['Слова словаря',ALLW.length],['Тематические словари',Object.keys(VOC).length],['Аудиокниги',1],['Предложения (грамматика)',GRAM.length],['Задания на письмо',WRITE.length],['Тексты для чтения вслух',SPEAK.length]];
+ const stages=[['Анализ программы','Программа 2 класса разложена по темам'],['Методическая модель','После анализа программ'],['Прототип интерфейса','Этот сайт'],['Первая версия (MVP)','Логика показана в прототипе'],['Расширенная диагностика','После проверки на детских голосах'],['Пилотирование','Небольшая группа учеников'],['Масштабирование','Другие школы, затем следующие классы']];
  el.innerHTML=`<section class="band mhead"><div class="wrap"><h1>Панель администратора</h1><p class="uz">Administrator paneli</p><div class="kpis"><div><b>1</b><span>школа</span></div><div><b>2</b><span>учителя</span></div><div><b>${classes.length}</b><span>группы (2 класс)</span></div><div><b>${S.students.length}</b><span>учеников</span></div><div><b>${S.tasks.length}</b><span>заданий</span></div><div><b>${S.results.length}</b><span>попыток</span></div></div></div></section>
  <section class="band"><div class="wrap cols2">
   <div class="panel"><h2>Учебный контент</h2><table><tbody>${content.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table></div>
@@ -569,29 +616,57 @@ function speak_(el){
 
 function photo(el){
  const box=frame(el,'photo','Спиши текст в тетрадь аккуратно и красиво. Потом сфотографируй страницу и отправь учителю. Учитель проверит письмо, почерк и грамотность.');
- let k=0;
- const shrink=f=>new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const m=1400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};img.onerror=()=>res(f);img.src=u});
+ let k=0;const task=active;
  const draw=()=>{box.innerHTML=`<div class="ex"><div class="row">${PHOTO.map((p,i)=>`<button class="chip ${i===k?'':'lite'}" data-k="${i}">Текст ${i+1}</button>`).join('')}</div><div class="panel" style="margin-top:16px"><h3>${PHOTO[k][0]}</h3><p class="cp">${PHOTO[k][1]}</p><button class="btn ghost" id="lp">Послушать текст</button></div><div id="up" style="margin-top:16px"></div><p class="note">В прототипе фото хранится в браузере этого устройства.</p></div>`;
   box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});
   $('#lp').onclick=()=>speak(PHOTO[k][1].replace(/-/g,''),.8);
-  const up=$('#up');if(locked(up,'photo','-'+k))return;
-  const key=curKey,task=active;
-  up.innerHTML=`<label class="btn red" for="ph">Сфотографировать или выбрать фото</label><input type="file" id="ph" accept="image/*" hidden><div id="pv"></div>`;
-  $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const blob=await shrink(f);
-   $('#pv').innerHTML=`<img class="shot" src="${URL.createObjectURL(blob)}" alt="Фото тетради"><div class="row"><button class="btn" id="send">Отправить учителю</button><label class="btn ghost" for="ph">Выбрать другое фото</label></div>`;
-   $('#send').onclick=async()=>{const id='r'+Date.now();try{await idb.put('i:'+id,blob)}catch(err){up.innerHTML='<p class="msg bad">Не удалось сохранить фото в этом браузере.</p>';return}
-    S.reviews.push({id,type:'photo',sid:S.me,text:PHOTO[k][0],key,task,date:day(0),status:'new'});if(active===task)active=null;save();
-    up.innerHTML='<p class="hwnote">Работа отправлена учителю. Оценка появится после проверки.</p>'}}};
+  upload($('#up'),'photo','-'+k,task,PHOTO[k][0])};
  draw()}
 
+function program(el){
+ const cur=S.cur;
+ el.innerHTML=`<section class="band mhead"><div class="wrap"><h1>Программа 2 класса</h1><p class="uz">2-sinf o'quv dasturi</p><p>Русский язык (РКИ), базовый уровень: 2 часа в неделю, 68 уроков за год. Каждая тема — слова с картинками и озвучкой, упражнения для классной работы и домашняя работа в рабочей тетради с фото для учителя.</p></div></section>
+ <section class="band"><div class="wrap cols2">${[1,2,3,4].map(q=>`<div class="panel"><h2>${q} четверть</h2>${TOP.filter(t=>t.q===q).map(t=>`<a class="hw" href="#t-${t.id}" style="text-decoration:none"><span><b>${esc(t.n)}</b><br><span class="note">уроки ${t.les}</span></span>${t.id===cur?'<span class="tag ok">Сейчас проходим</span>':'<span class="tag">Открыть</span>'}</a>`).join('')}</div>`).join('')}</div></section>`}
+
+function upload(up,mod,sub,task,what){
+ if(locked(up,mod,sub,task))return;
+ const key=curKey;
+ const shrink=f=>new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const m=1400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};img.onerror=()=>res(f);img.src=u});
+ const fid='ph'+Math.random().toString(36).slice(2,7);
+ up.innerHTML=`<label class="btn red" for="${fid}">Сфотографировать или выбрать фото</label><input type="file" id="${fid}" accept="image/*" hidden><div class="pv"></div>`;
+ up.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const blob=await shrink(f),pv=up.querySelector('.pv');
+  pv.innerHTML=`<img class="shot" src="${URL.createObjectURL(blob)}" alt="Фото тетради"><div class="row"><button class="btn">Отправить учителю</button><label class="btn ghost" for="${fid}">Выбрать другое фото</label></div>`;
+  pv.querySelector('button').onclick=async()=>{const id='r'+Date.now();try{await idb.put('i:'+id,blob)}catch(err){up.innerHTML='<p class="msg bad">Не удалось сохранить фото в этом браузере.</p>';return}
+   S.reviews.push({id,type:'photo',sid:S.me,text:what,key,task,date:day(0),status:'new'});save();
+   up.innerHTML='<p class="hwnote">Работа отправлена учителю. Оценка появится после проверки.</p>'}}}
+
+function topic(el,id){
+ const t=topicOf(id);if(!t)return program(el);
+ const tk=active&&S.tasks.find(x=>x.id===active&&x.topic===id),ctask=tk&&tk.kind==='class'?tk.id:null,htask=tk&&tk.kind==='home'?tk.id:null;active=null;
+ const i=TOP.indexOf(t),prev=TOP[i-1],next=TOP[i+1];
+ el.innerHTML=`<section class="band mhead"><div class="wrap"><a href="#program" class="back">← Программа 2 класса</a><p class="note">${t.q} четверть · уроки ${t.les}</p><h1>${esc(t.n)}</h1>${tk?`<span class="hwnote">Задание учителя: ${esc(tk.title)} · срок ${fmt(tk.due)}</span>`:''}</div></section>
+ <section class="band"><div class="wrap"><div class="sec-h"><h2>Слова темы</h2><span class="uz">Mavzu so'zlari — bos va tingla</span></div><div class="vcards">${t.words.map((w,k)=>`<button class="vcard" data-w="${k}"><div class="e">${w[1]}</div><b>${esc(w[0])}</b><small>${esc(w[2])}</small></button>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap cols2">
+  <div class="panel"><h2>Классная работа</h2><p class="uz">Sinf ishi</p><h3 style="margin-top:14px">1. Слово и картинка</h3><div id="p1"></div><h3 style="margin-top:22px">2. Послушай и выбери</h3><div id="p2"></div><h3 style="margin-top:22px">3. ${esc(t.gt)}${ctask?' — задание учителя':''}</h3><div id="p3"></div></div>
+  <div class="panel"><h2>Домашняя работа</h2><p class="uz">Uy vazifasi</p><p>Выполни задания по теме «${esc(t.n)}» в рабочей тетради (уроки ${t.les}). Пиши аккуратно. Потом сфотографируй страницу и отправь учителю — он проверит письмо, почерк и грамотность.</p><div id="p4"></div><p class="note" style="margin-top:12px">В прототипе фото хранится в браузере этого устройства.</p></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap row" style="justify-content:space-between">${prev?`<a class="btn ghost" href="#t-${prev.id}">← ${esc(prev.n)}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="#t-${next.id}">${esc(next.n)} →</a>`:''}</div></section>`;
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>speak(t.words[b.dataset.w][0],.85));
+ const pics=t.words.filter((w,k,a)=>a.findIndex(x=>x[1]===w[1])===k),n=Math.min(6,pics.length);
+ const pq=(say)=>pick(pics,n).map(w=>({prompt:say?'Что ты услышал? <span class="uz">Nimani eshitding?</span>':`<span class="word">${esc(w[0])}</span>`,q:w[0],say:say?w[0]:null,after:say?null:w[0],opts:shuffle([w,...pick(pics.filter(x=>x!==w),3)]).map(o=>({l:o[1],ok:o===w}))}));
+ startOnce($('#p1'),'vocab','Начать',()=>runQuiz($('#p1'),'vocab',pq(false),'pics'),'-'+id,null);
+ startOnce($('#p2'),'listen','Начать — включите звук',()=>runQuiz($('#p2'),'listen',pq(true),'pics'),'-'+id,null);
+ startOnce($('#p3'),'grammar','Начать',()=>runQuiz($('#p3'),'grammar',shuffle(t.gram).map(([p,a,...d])=>({prompt:`<span class="word" style="font-size:clamp(24px,4vw,34px)">${esc(p).replace('___','<u>&nbsp;?&nbsp;</u>')}</span>`,q:p,after:p.replace('___',a),opts:shuffle([a,...d]).map(x=>({l:esc(x),ok:x===a}))})),'txt'),'-'+id,ctask);
+ upload($('#p4'),'photo','-'+id,htask,'Рабочая тетрадь: '+t.n)}
+
 /* ---------- router ---------- */
-const views={home,student,teacher,admin,read,vocab,listen,write,filword,story,grammar,speak:speak_,photo};
+const views={home,student,teacher,admin,read,vocab,listen,write,filword,story,grammar,speak:speak_,photo,program};
 function route(){
  token++;if(hasTTS)speechSynthesis.cancel();try{rec?.abort()}catch(e){}ro?.disconnect();ro=null;
- const h=location.hash.slice(1)||'home',fn=views[h]||home;
+ const h=location.hash.slice(1)||'home',fn=h.startsWith('t-')?(e=>topic(e,h.slice(2))):views[h]||home;
  active=pending;pending=null;
  const app=$('#app');app.innerHTML='';fn(app);
- document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===h||(a.dataset.n==='student'&&MODS.some(m=>m.id===h))));
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===h||(a.dataset.n==='program'&&h.startsWith('t-'))||(a.dataset.n==='student'&&MODS.some(m=>m.id===h))));
  window.scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function reset(){S=seed();save();idb.clear();route()}
