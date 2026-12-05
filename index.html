@@ -39,6 +39,7 @@ a{color:inherit}
 .btn:hover{filter:brightness(1.08)}.btn:focus-visible,.opt:focus-visible,.cell:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .btn[disabled]{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row:has(> label.f){align-items:flex-end}
 .hero{background:var(--sun);color:#151a3a}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
@@ -67,7 +68,7 @@ a{color:inherit}
 .kpis span{color:var(--mut);font-size:14px}
 .shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
 label.f{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
-select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+select,input{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin:7px 0}
 .bar .t{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:9px;background:var(--blue)}
 .bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
