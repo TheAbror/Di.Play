@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUS TILIM</title>
+<style>
+/* VOICE occasion for children, calm enough for a PhD committee
+   IDEA the Russian primer (букварь): vowels red, consonants blue, letter blocks
+   PICTURE stacked alphabet blocks in the hero; each module is a working exercise
+   COLOUR sunflower yellow fields, primer blue and red, white ground; deep navy at night
+   TYPE rounded system face, heavy titles
+   LAYOUT top bar, hero band, then cabinets as panels in two columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#151a3a,#eef1ff);--mut:light-dark(#555c80,#aab1d8);--blue:light-dark(#2348d6,#6a88ff);--red:light-dark(#e6382a,#ff6d5a);--sun:#ffc533;--card:light-dark(#f3f5ff,#182046);--line:light-dark(#dde2f5,#2b3566);--ok:light-dark(#128a4c,#3fd486);--okbg:light-dark(#e3f7ec,#123a28);--badbg:light-dark(#fde8e5,#40181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:900}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:850}
+h3{font-size:19px;font-weight:800}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(5vw,16px)}
+.logo{display:flex;gap:4px;align-items:center;text-decoration:none;font-weight:900;font-size:20px;margin-right:auto}
+.logo i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:#fff;font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.v{background:var(--red)}.c{background:var(--blue)}
+.uz{color:var(--mut);font-style:italic;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.red{background:var(--red)}.btn.dark{background:#151a3a;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,.opt:focus-visible,.cell:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{background:var(--sun);color:#151a3a}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.hero .uz{color:#5b4a10}
+.hero .btn.ghost{color:#151a3a;box-shadow:inset 0 0 0 2px #151a3a}
+#pic svg{width:100%;height:auto;display:block}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:18px 18px 16px;border:1px solid var(--line)}
+.mod:hover{border-color:var(--blue)}
+.mod b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font-size:22px;margin-bottom:10px}
+.mod p{color:var(--mut);font-size:15px;margin:0}
+.loop{background:var(--blue);color:#fff}
+.loop .uz{color:#cfd9ff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.12);border-radius:16px;padding:16px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#151a3a;font-weight:900;margin-bottom:8px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel ul{margin:0;padding-left:1.1em}.panel li{margin:.25em 0}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
+.kpis div{background:var(--card);border-radius:16px;padding:12px 16px;border:1px solid var(--line)}
+.kpis b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--mut);font-size:14px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin:7px 0}
+.bar .t{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.hw{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hw:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.late{background:var(--badbg);color:var(--red)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badges span{padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;background:var(--sun);color:#151a3a}
+.badges span.off{background:var(--line);color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{display:grid;place-items:center;text-align:center;gap:4px;min-height:120px;border-radius:20px;color:#fff;text-decoration:none;font-weight:900;font-size:19px;padding:14px}
+.tile small{font-weight:600;font-size:13px;opacity:.9;font-style:italic}
+.k0{background:var(--blue)}.k1{background:var(--red)}.k2{background:#e09a00}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.p-hi{color:var(--ok)}.p-lo{color:var(--red)}
+.scroll{overflow-x:auto}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:13px;fill:var(--mut)}
+.mhead{background:var(--card);border-bottom:1px solid var(--line)}
+.back{display:inline-block;margin-bottom:10px;font-weight:700;text-decoration:none;color:var(--blue)}
+.hwnote{display:inline-block;background:var(--sun);color:#151a3a;font-weight:800;border-radius:12px;padding:6px 12px}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.abc button,.chip{font:inherit;font-weight:900;font-size:24px;min-height:58px;border-radius:14px;border:0;color:#fff;cursor:pointer}
+.chip{font-size:20px;min-height:48px;padding:6px 16px;background:var(--blue)}
+.chip.vow{background:var(--red)}.chip.sign{background:#7c839f}.chip.sel{outline:4px solid var(--sun)}
+.chip.lite{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.syl{font-size:clamp(48px,9vw,88px);font-weight:900;letter-spacing:.02em;line-height:1}
+.syl .vv{color:var(--red)}.syl .cc{color:var(--blue)}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.vcard{font:inherit;color:inherit;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer}
+.vcard .e{font-size:54px;line-height:1.2}.vcard b{display:block;font-size:22px}.vcard small{display:block;color:var(--mut)}
+.ex{max-width:760px;margin-inline:auto}
+.qhead{display:flex;gap:12px;align-items:center;font-weight:800;color:var(--mut);font-size:15px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sun)}
+.prompt{text-align:center;margin:22px 0 14px;font-size:20px}
+.word{display:block;font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:.04em}
+.pic{display:block;font-size:72px;line-height:1.1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{font:inherit;font-weight:900;font-size:28px;min-height:80px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opts.pics .opt{font-size:54px;min-height:110px}.opts.txt .opt{font-size:19px;min-height:64px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--red)}
+.done{text-align:center;padding:20px 0}.done .big{font-size:44px;font-weight:900;margin:6px 0}
+.stars svg{width:64px;height:64px;margin:0 4px}
+.grid8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:520px}
+.cell{aspect-ratio:1;font:inherit;font-weight:900;font-size:clamp(17px,3.6vw,24px);border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.cell.sel{background:var(--sun);color:#151a3a;border-color:#e0a800}
+.cell.f0{background:#2348d6}.cell.f1{background:#e6382a}.cell.f2{background:#128a4c}.cell.f3{background:#8b3fd1}.cell.f4{background:#d97706}.cell.f5{background:#0e7490}
+.cell[class*=" f"]{color:#fff;border-color:transparent}
+.fw{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:start}
+.wl{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.wl li{font-weight:800;font-size:19px}.wl li.got{text-decoration:line-through;color:var(--ok)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.story{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center}
+.lines p{font-size:21px;padding:6px 10px;border-radius:10px;margin:0 0 4px;cursor:pointer}
+.lines p.on{background:var(--sun);color:#151a3a}
+.zone{min-height:66px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.msg{font-weight:800;margin-top:10px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--red)}
+.said span{font-size:24px;font-weight:900;margin-right:8px}.said .y{color:var(--ok)}.said .n{color:var(--red);text-decoration:underline wavy}
+.note{color:var(--mut);font-size:14px}
+.switch{display:flex;gap:10px;align-items:center;font-weight:700}.switch input{width:22px;min-height:22px;height:22px}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+@media(max-width:860px){.hero .wrap,.shead,.cols2,.fw,.story{grid-template-columns:minmax(0,1fr)}.steps,.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}#pic{max-width:440px}}
+@media(max-width:600px){.steps,.cols3{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:700}.bar{grid-template-columns:6.5em minmax(0,1fr) 3em}.opt{font-size:24px}.top{padding-block:8px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home"><i class="c">R</i><i class="v">U</i><i class="c">S</i>&nbsp;TILIM</a>
+  <nav class="nav">
+    <a href="#home" data-n="home">Главная</a>
+    <a href="#student" data-n="student">Ученик</a>
+    <a href="#teacher" data-n="teacher">Учитель</a>
+    <a href="#admin" data-n="admin">Администратор</a>
+  </nav>
+</header>
+<main id="app"></main>
+
+<template id="tpl-home">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>RUS TILIM — русский язык для 2–4 классов узбекских школ</h1>
+      <p class="lead">Интерактивная платформа для детей, которые изучают русский как второй язык, в том числе с нуля: чтение, аудиокниги, словарь, игры, говорение и письмо. Учитель назначает задания и видит прогресс каждого ученика.</p>
+      <p class="uz">Rus tilini o'rganish uchun interaktiv ta'lim platformasi</p>
+      <div class="row">
+        <a class="btn dark" href="#student">Войти как ученик</a>
+        <a class="btn red" href="#teacher">Войти как учитель</a>
+        <a class="btn ghost" href="#admin">Администратор</a>
+      </div>
+    </div>
+    <div id="pic" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="band" id="modules">
+  <div class="wrap">
+    <div class="sec-h"><h2>Восемь учебных модулей</h2><span class="uz">Sakkizta o'quv moduli</span></div>
+    <div class="mods" id="modlist"></div>
+  </div>
+</section>
+<section class="band loop" id="how">
+  <div class="wrap">
+    <div class="sec-h"><h2>Как это работает</h2><span class="uz">Qanday ishlaydi</span></div>
+    <div class="steps">
+      <div><h3>Учитель назначает</h3>Урок или домашнее задание — всему классу или одному ученику, со сроком.</div>
+      <div><h3>Ученик выполняет</h3>С телефона, планшета или компьютера: крупные кнопки, озвучка, звёзды.</div>
+      <div><h3>Платформа проверяет</h3>Закрытые задания проверяются сразу. Устные и спорные ответы уходят учителю.</div>
+      <div><h3>Учитель видит динамику</h3>Журнал класса, график ученика, слабые темы и очередь на проверку.</div>
+    </div>
+    <p style="margin-top:18px">В прототипе это работает по-настоящему: назначьте задание в кабинете учителя, выполните его в кабинете ученика — результат появится в журнале.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap cols3">
+    <div class="panel"><h3>2 класс — начальный уровень</h3>Звуки и буквы, чтение слогов и простых слов, базовая лексика и простые фразы.</div>
+    <div class="panel"><h3>3 класс — развитие навыков</h3>Предложения и небольшие тексты, аудиоматериалы, больше слов, простые диалоги.</div>
+    <div class="panel"><h3>4 класс — самостоятельность</h3>Понимание и пересказ текстов, грамматически правильные предложения, короткие письменные работы.</div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap cols2">
+    <div class="panel">
+      <h2>Первая версия (MVP)</h2>
+      <ul><li>Кабинеты ученика и учителя, классы и списки учеников</li><li>Алфавит, слоги, слова и короткие тексты</li><li>Аудиоматериалы и вопросы по содержанию</li><li>Филворды, задания на соответствие, игры и тесты</li><li>Назначение и автопроверка закрытых домашних заданий</li><li>Базовая статистика по ученику и классу</li></ul>
+    </div>
+    <div class="panel">
+      <h2>Вторая очередь</h2>
+      <ul><li>Измерение скорости и точности чтения (слов в минуту)</li><li>Распознавание речи и анализ произношения — после проверки на детских голосах</li><li>Проверка рукописных работ с подтверждением учителем</li><li>Адаптивные рекомендации для повторения</li></ul>
+      <p class="note" style="margin-top:10px">Автоматическая оценка речи — подсказка учителю, а не диагноз. Акцент сам по себе ошибкой не считается.</p>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap panel">
+    <h2>Защита данных детей</h2>
+    <div class="cols3">
+      <p>Собираются только необходимые данные, с согласия родителей и школы.</p>
+      <p>Права разделены: ученик, учитель, администратор (и родитель, если будет кабинет).</p>
+      <p>Имена, результаты и записи детей не публикуются; сроки хранения аудио определены заранее.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<footer class="band foot">
+  <div class="wrap row" style="justify-content:space-between">
+    <span>RUS TILIM · авторский прототип платформы к защите PhD. Все имена и результаты — демонстрационные.</span>
+    <button class="btn ghost" id="reset">Сбросить демо-данные</button>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=s=>{const p=s.split('-');return p[2]+'.'+p[1]};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const pct=(s,m)=>m?Math.round(s/m*100):0;
+
+/* ---------- content ---------- */
+const MODS=[
+ {id:'read',n:'Чтение',uz:"O'qish",d:'Буква → звук → слог → слово → предложение.'},
+ {id:'story',n:'Аудиокниги',uz:'Audiokitoblar',d:'Рассказ с подсветкой текста, скорость, вопросы.'},
+ {id:'vocab',n:'Словарь',uz:"Lug'at",d:'Слово, картинка, озвучивание и пример.'},
+ {id:'filword',n:'Игры: филворд',uz:"O'yinlar",d:'Найди спрятанные слова в сетке букв.'},
+ {id:'listen',n:'Аудирование',uz:'Tinglash',d:'Послушай слово и выбери картинку.'},
+ {id:'speak',n:'Говорение',uz:'Gapirish',d:'Прочитай вслух — платформа сверит слова (бета).'},
+ {id:'grammar',n:'Грамматика',uz:'Grammatika',d:'Составь предложение из слов.'},
+ {id:'write',n:'Письмо',uz:'Yozish',d:'Вставь пропущенную букву.'}];
+const LET={read:'А',story:'К',vocab:'С',filword:'Ф',listen:'У',speak:'Г',grammar:'П',write:'П'};
+const TASKT={read:'Чтение: послушай слог',vocab:'Словарь: найди пару',listen:'Аудирование: выбери картинку',filword:'Филворд «Животные»',story:'Аудиокнига «Котёнок Мурзик»',grammar:'Составь предложение',write:'Вставь пропущенную букву'};
+const ALPH='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',VOWELS='АЕЁИОУЫЭЮЯ';
+const CONS='МНЛПТКСБДР',VOW='АОУЫИЕ';
+const SYLW=[['ма','ма'],['па','па'],['ры','ба'],['ку','кла'],['шко','ла'],['мо','ло','ко'],['со','ба','ка']];
+const SENTS=['Это мама.','Мама и папа дома.','У нас есть кот.'];
+const VOC={
+ 'Семья':[['мама','👩','ona','Это моя мама.'],['папа','👨','ota','Папа дома.'],['бабушка','👵','buvi','Бабушка печёт хлеб.'],['дедушка','👴','bobo','Дедушка читает газету.'],['брат','👦','aka / uka','У меня есть брат.'],['сестра','👧','opa / singil','Сестра рисует.']],
+ 'Школа':[['книга','📕','kitob','Это интересная книга.'],['ручка','🖊️','ruchka','Моя ручка синяя.'],['тетрадь','📓','daftar','Открой тетрадь.'],['портфель','🎒','portfel','Портфель тяжёлый.'],['учитель','🧑‍🏫',"o'qituvchi",'Учитель в классе.'],['часы','⏰','soat','Часы висят на стене.']],
+ 'Животные':[['кот','🐱','mushuk','Кот спит.'],['собака','🐶','it','Собака бежит.'],['корова','🐮','sigir','Корова даёт молоко.'],['лошадь','🐴','ot','Лошадь быстрая.'],['рыба','🐟','baliq','Рыба плавает.'],['птица','🐦','qush','Птица поёт.']],
+ 'Еда':[['хлеб','🍞','non','Хлеб свежий.'],['молоко','🥛','sut','Я пью молоко.'],['яблоко','🍎','olma','Яблоко красное.'],['суп','🍲',"sho'rva",'Суп горячий.'],['чай','🍵','choy','Дедушка пьёт чай.'],['дыня','🍈','qovun','Дыня сладкая.']]};
+const ALLW=Object.values(VOC).flat();
+const STORY=['У Мадины есть котёнок.','Его зовут Мурзик.','Мурзик маленький и серый.','Утром Мурзик пьёт молоко.','Потом он играет с мячом.','Вечером Мурзик спит на диване.'];
+const SQ=[['Как зовут котёнка?',['Мурзик','Барсик','Шарик']],['Какого цвета Мурзик?',['серый','белый','рыжий']],['Верно или неверно: утром Мурзик ест суп.',['неверно','верно']],['Что Мурзик делает вечером?',['спит на диване','играет с мячом','пьёт молоко']]];
+const GRAM=['Мама читает книгу.','Кот пьёт молоко.','Мы идём в школу.','У меня есть брат.','Птица сидит на дереве.'];
+const WRITE=[['кот','к_т','о'],['рыба','р_ба','ы'],['мама','м_ма','а'],['птица','пт_ца','и'],['книга','кн_га','и'],['собака','с_бака','о']];
+const SPEAK=['У меня есть кот.','Я люблю читать книги.','Сегодня хорошая погода.','Мама и папа дома.'];
+const FW=['КОТ','РЫБА','ПТИЦА','КОРОВА','СОБАКА','ЛОШАДЬ'];
+const STUD=[['s1','Азиз К.','2-А'],['s2','Мадина Р.','2-А'],['s3','Жасур Т.','2-А'],['s4','Нилуфар А.','2-А'],['s5','Бобур С.','2-А'],['s6','Севара Х.','2-А'],['s7','Дильноза М.','3-Б'],['s8','Тимур Ю.','3-Б'],['s9','Камила Ш.','3-Б'],['s10','Рустам Н.','3-Б']];
+const MAXOF={read:8,vocab:6,listen:6,filword:6,story:4,grammar:5,write:6};
+
+/* ---------- demo state ---------- */
+const KEY='rustilim-demo-v1';
+function seed(){
+ let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ const s={v:1,me:'s1',cls:'2-А',rating:true,students:STUD.map(([id,name,cls])=>({id,name,cls})),results:[],reviews:[],
+  tasks:[{id:'t1',mod:'vocab',title:TASKT.vocab,to:'2-А',due:day(-1),created:day(-4)},{id:'t2',mod:'read',title:TASKT.read,to:'2-А',due:day(2),created:day(-1)},{id:'t3',mod:'story',title:TASKT.story,to:'2-А',due:day(3),created:day(0)},{id:'t4',mod:'grammar',title:TASKT.grammar,to:'3-Б',due:day(1),created:day(-2)}]};
+ const mods=Object.keys(MAXOF);
+ s.students.forEach((st,i)=>{
+  const skill=.5+rnd()*.42,n=6+Math.floor(rnd()*5);
+  for(let k=0;k<n;k++){const m=mods[Math.floor(rnd()*mods.length)],max=MAXOF[m];
+   s.results.push({sid:st.id,mod:m,score:Math.max(0,Math.min(max,Math.round(max*(skill+(rnd()-.5)*.3+k*.02)))),max,date:day(-(n-k)),task:null})}
+  if(st.cls==='2-А'&&st.id!=='s6')s.results.push({sid:st.id,mod:'vocab',score:Math.min(6,Math.round(6*skill+1)),max:6,date:day(-2),task:'t1'});
+  if(st.cls==='3-Б'&&i%2)s.results.push({sid:st.id,mod:'grammar',score:Math.round(5*skill),max:5,date:day(-1),task:'t4'});
+ });
+ s.reviews=[{id:'r1',sid:'s2',text:'Я люблю читать книги.',heard:'я люблю читать книги',acc:100,conf:91,date:day(-1),status:'new'},{id:'r2',sid:'s4',text:'Сегодня хорошая погода.',heard:'сегодня хороший погода',acc:67,conf:62,date:day(0),status:'new'}];
+ return s}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==1)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const me=()=>S.students.find(s=>s.id===S.me)||S.students[0];
+const starsOf=rs=>rs.reduce((a,r)=>a+Math.round(r.score/r.max*3),0);
+const modAvg=(rs,m)=>{const x=rs.filter(r=>r.mod===m);return x.length?Math.round(x.reduce((a,r)=>a+r.score/r.max,0)/x.length*100):null};
+
+/* ---------- speech ---------- */
+let ruVoice=null,token=0,rec=null;
+const hasTTS='speechSynthesis' in window;
+const pickVoice=()=>{const v=speechSynthesis.getVoices();ruVoice=v.find(x=>/^ru/i.test(x.lang))||null};
+if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,rate=.85,onend){if(!hasTTS){onend&&setTimeout(onend,400);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=rate;if(onend)u.onend=onend;speechSynthesis.speak(u)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+/* ---------- shared pieces ---------- */
+let active=null,pending=null;
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="${on?'#ffc533':'none'}" stroke="${on?'#e0a800':'currentColor'}" stroke-width="1.5" stroke-linejoin="round" opacity="${on?1:.35}"/></svg>`;
+function frame(el,id,intro){
+ const m=MODS.find(x=>x.id===id),t=active&&S.tasks.find(x=>x.id===active);
+ el.innerHTML=`<section class="band mhead"><div class="wrap"><a href="#student" class="back">← Мой кабинет</a><h1>${m.n}</h1><p class="uz">${m.uz}</p><p>${intro}</p>${t?`<span class="hwnote">Домашнее задание: ${esc(t.title)} · срок ${fmt(t.due)}</span>`:''}</div></section><section class="band"><div class="wrap" id="mb"></div></section>`;
+ return $('#mb')}
+function finish(box,mod,score,max){
+ const t=active;S.results.push({sid:S.me,mod,score,max,date:day(0),task:t});active=null;save();
+ const st=Math.round(score/max*3),p=pct(score,max);
+ box.innerHTML=`<div class="done"><div class="stars">${[0,1,2].map(k=>star(k<st)).join('')}</div><p class="big">${score} из ${max}</p><p>${p>=80?'Отлично! Так держать!':p>=50?'Хорошо! Попробуй ещё раз — будет лучше.':'Давай повторим ещё раз вместе.'}</p><p class="uz">${p>=80?'Ajoyib!':'Yana urinib ko‘r!'}</p>${t?'<p class="hwnote">Результат отправлен учителю и уже есть в журнале.</p>':''}<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="again">Ещё раз</button><a class="btn ghost" href="#student">В кабинет</a></div></div>`;
+ $('#again').onclick=route}
+function runQuiz(box,mod,rounds,kind=''){
+ let i=0,score=0,lock=false;
+ const step=()=>{
+  if(i>=rounds.length)return finish(box,mod,score,rounds.length);
+  const r=rounds[i];
+  box.innerHTML=`<div class="ex"><div class="qhead"><span>${i+1} из ${rounds.length}</span><div class="prog"><i style="width:${i/rounds.length*100}%"></i></div></div><div class="prompt">${r.prompt}</div>${r.say?'<div class="row" style="justify-content:center"><button class="btn ghost" id="rep">Послушать ещё раз</button></div>':''}<div class="opts ${kind}">${r.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.l}</button>`).join('')}</div></div>`;
+  if(r.say){speak(r.say);$('#rep').onclick=()=>speak(r.say)}
+  const btns=box.querySelectorAll('.opt');
+  btns.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const o=r.opts[+b.dataset.k];
+   if(o.ok){score++;b.classList.add('ok')}else{b.classList.add('bad');btns[r.opts.findIndex(x=>x.ok)].classList.add('ok')}
+   if(r.after)speak(r.after);
+   setTimeout(()=>{lock=false;i++;step()},r.after?1300:900)})};
+ step()}
+const startBtn=(box,label,fn)=>{box.innerHTML=`<div class="row" style="justify-content:center;padding:10px 0"><button class="btn red" id="go">${label}</button></div>`;$('#go').onclick=fn};
+
+/* ---------- views ---------- */
+function home(el){
+ el.appendChild($('#tpl-home').content.cloneNode(true));
+ $('#modlist').innerHTML=MODS.map((m,i)=>`<a class="mod" href="#${m.id}"><b class="k${i%3}">${LET[m.id]}</b><h3>${m.n}</h3><p>${m.d}</p></a>`).join('');
+ const blk=(x,y,s,l)=>{const col=VOWELS.includes(l)?'var(--red)':'var(--blue)',d=s*.24;
+  return `<g><polygon points="${x},${y} ${x+d},${y-d} ${x+s+d},${y-d} ${x+s},${y}" style="fill:color-mix(in srgb,${col} 55%,#fff)"/><polygon points="${x+s},${y} ${x+s+d},${y-d} ${x+s+d},${y+s-d} ${x+s},${y+s}" style="fill:color-mix(in srgb,${col} 70%,#000)"/><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="6" style="fill:${col}"/><text x="${x+s/2}" y="${y+s*.72}" text-anchor="middle" font-size="${s*.62}" font-weight="900" fill="#fff" font-family="inherit">${l}</text></g>`};
+ $('#pic').innerHTML=`<svg viewBox="0 0 520 430"><ellipse cx="250" cy="408" rx="235" ry="16" fill="#151a3a" opacity=".14"/>${blk(30,290,112,'К')}${blk(150,290,112,'О')}${blk(270,290,112,'Т')}${blk(90,170,112,'М')}${blk(210,170,112,'А')}${blk(150,50,112,'Я')}${blk(400,318,84,'Ы')}<g><path d="M330 40h168a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18h-96l-26 26v-26h-46a18 18 0 0 1-18-18V58a18 18 0 0 1 18-18z" fill="#fff"/><text x="415" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#2348d6" font-family="inherit">Привет!</text><text x="415" y="120" text-anchor="middle" font-size="19" font-style="italic" fill="#555c80" font-family="inherit">Salom!</text></g></svg>`}
+
+function student(el){
+ const st=me(),rs=S.results.filter(r=>r.sid===st.id),days=new Set(rs.map(r=>r.date));
+ let streak=0,k=days.has(day(0))?0:1;while(days.has(day(-k))){streak++;k++}
+ const tasks=S.tasks.filter(t=>t.to===st.cls||t.to===st.id);
+ const badges=[['Первые шаги',rs.length>0],['Знаток слов',(modAvg(rs,'vocab')||0)>=80],['Книголюб',rs.some(r=>r.mod==='story')],['10 занятий',rs.length>=10],['Неделя подряд',streak>=7],['Охотник за словами',rs.some(r=>r.mod==='filword'&&r.score===r.max)]];
+ const mates=S.students.filter(s=>s.cls===st.cls).map(s=>({s,v:starsOf(S.results.filter(r=>r.sid===s.id))})).sort((a,b)=>b.v-a.v);
+ el.innerHTML=`<section class="band" style="background:var(--sun);color:#151a3a"><div class="wrap shead">
+  <div><h1>Привет, ${esc(st.name.split(' ')[0])}!</h1><p style="color:#5b4a10;font-style:italic">Salom! Bugun nimani o'rganamiz?</p>
+  <label class="f" style="color:#151a3a;max-width:280px">Демо: войти как ученик<select id="who">${S.students.map(s=>`<option value="${s.id}"${s.id===st.id?' selected':''}>${esc(s.name)} · ${s.cls}</option>`).join('')}</select></label></div>
+  <div class="kpis" style="color:var(--ink)"><div><b>${starsOf(rs)}</b><span>звёзд</span></div><div><b>${streak}</b><span>дней подряд</span></div><div><b>${rs.length}</b><span>занятий</span></div></div></div></section>
+ <section class="band"><div class="wrap"><div class="sec-h"><h2>Мои уроки</h2><span class="uz">Mening darslarim</span></div><div class="tiles">${MODS.map((m,i)=>`<a class="tile k${i%3}" href="#${m.id}">${m.n}<small>${m.uz}</small></a>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap cols2">
+  <div class="panel"><h2>Домашние задания</h2><p class="uz">Uy vazifasi</p>${tasks.length?tasks.map(t=>{const d=rs.filter(r=>r.task===t.id).pop();return `<div class="hw"><div><b>${esc(t.title)}</b><br><span class="note">срок ${fmt(t.due)}</span></div>${d?`<span class="tag ok">Готово · ${d.score} из ${d.max}</span>`:`<span class="row">${t.due<day(0)?'<span class="tag late">Просрочено</span>':''}<button class="btn" data-task="${t.id}">Начать</button></span>`}</div>`}).join(''):'<p class="note">Заданий пока нет.</p>'}</div>
+  <div class="panel"><h2>Мой прогресс</h2>${MODS.filter(m=>m.id!=='speak').map(m=>{const a=modAvg(rs,m.id);return `<div class="bar"><span>${m.n}</span><div class="t"><i style="width:${a||0}%"></i></div><em>${a===null?'—':a+'%'}</em></div>`}).join('')}<div class="badges">${badges.map(([n,on])=>`<span class="${on?'':'off'}">${n}</span>`).join('')}</div></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap panel"><h2>Рейтинг класса ${st.cls}</h2>${S.rating?`<table><tbody>${mates.map((m,i)=>`<tr${m.s.id===st.id?' style="background:color-mix(in srgb,var(--sun) 35%,transparent)"':''}><td class="n" style="width:3em">${i+1}</td><td>${esc(m.s.name)}</td><td class="n">${m.v} ★</td></tr>`).join('')}</tbody></table>`:`<p>Учитель скрыл общий рейтинг. Твой результат: <b>${starsOf(rs)} звёзд</b> — сравнивай себя с собой вчерашним!</p>`}</div></section>`;
+ $('#who').onchange=e=>{S.me=e.target.value;save();route()};
+ el.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const t=S.tasks.find(x=>x.id===b.dataset.task);pending=t.id;go(t.mod)})}
+
+let ro=null;
+function teacher(el){
+ const classes=[...new Set(S.students.map(s=>s.cls))],cls=S.cls,studs=S.students.filter(s=>s.cls===cls);
+ const tasks=S.tasks.filter(t=>t.to===cls||studs.some(s=>s.id===t.to));
+ const mods=MODS.filter(m=>m.id!=='speak');
+ const sel=S.tsel&&studs.some(s=>s.id===S.tsel)?S.tsel:studs[0].id;
+ const cellc=v=>v===null?'':v>=80?'p-hi':v<50?'p-lo':'';
+ const queue=S.reviews.filter(r=>r.status==='new'&&studs.some(s=>s.id===r.sid));
+ el.innerHTML=`<section class="band mhead"><div class="wrap shead"><div><h1>Кабинет учителя</h1><p class="uz">O'qituvchi kabineti</p><label class="f" style="max-width:220px">Класс<select id="cls">${classes.map(c=>`<option${c===cls?' selected':''}>${c}</option>`).join('')}</select></label></div>
+  <div class="kpis"><div><b>${studs.length}</b><span>учеников</span></div><div><b>${tasks.length}</b><span>заданий</span></div><div><b>${queue.length}</b><span>на проверку</span></div></div></div></section>
+ <section class="band"><div class="wrap cols2">
+  <form class="panel" id="assign"><h2>Назначить задание</h2><div style="display:grid;gap:10px">
+   <label class="f">Задание<select id="a-mod">${mods.map(m=>`<option value="${m.id}">${TASKT[m.id]}</option>`).join('')}</select></label>
+   <label class="f">Кому<select id="a-to"><option value="${cls}">Весь класс ${cls}</option>${studs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+   <label class="f">Срок<input type="date" id="a-due" value="${day(3)}"></label>
+   <button class="btn red">Назначить</button></div></form>
+  <div class="panel"><h2>Задания класса</h2>${tasks.map(t=>{const who=t.to===cls?studs:studs.filter(s=>s.id===t.to);const d=who.filter(s=>S.results.some(r=>r.sid===s.id&&r.task===t.id));return `<div class="hw"><div><b>${esc(t.title)}</b><br><span class="note">${t.to===cls?'весь класс':esc(who[0]?.name||'')} · срок ${fmt(t.due)}</span></div><span class="row"><span class="tag ${d.length===who.length?'ok':''}">Сдали ${d.length} из ${who.length}</span><button class="btn ghost" data-del="${t.id}" aria-label="Удалить задание">Удалить</button></span></div>`}).join('')||'<p class="note">Пока нет заданий.</p>'}</div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap panel"><div class="sec-h"><h2>Журнал результатов</h2><span class="note">средний % по модулю · ★ звёзды</span></div><div class="scroll"><table class="stack"><thead><tr><th>Ученик</th>${mods.map(m=>`<th>${m.n}</th>`).join('')}<th>★</th></tr></thead><tbody>${studs.map(s=>{const rs=S.results.filter(r=>r.sid===s.id);return `<tr><td><b>${esc(s.name)}</b></td>${mods.map(m=>{const v=modAvg(rs,m.id);return `<td class="n ${cellc(v)}">${v===null?'—':v+'%'}</td>`}).join('')}<td class="n">${starsOf(rs)}</td></tr>`}).join('')}</tbody></table></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap cols2">
+  <div class="panel"><div class="sec-h"><h2>Динамика ученика</h2><select id="ssel" aria-label="Ученик">${studs.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="fig"><svg id="chart"></svg></div><p class="note">Каждая точка — попытка, % верных ответов по датам.</p><div id="sbars"></div></div>
+  <div class="panel"><h2>Проверка учителем</h2><p class="note">Устные ответы платформа не оценивает окончательно: учитель смотрит распознанный текст и решает. Аудио не хранится.</p>${queue.length?queue.map(q=>`<div class="hw"><div><b>${esc(S.students.find(s=>s.id===q.sid).name)}</b> · ${fmt(q.date)}<br>Текст: ${esc(q.text)}<br><span class="note">Распознано: «${esc(q.heard)}» · совпадение ${q.acc}% · уверенность ${q.conf}%</span></div><span class="row"><button class="btn" data-rv="${q.id}" data-st="ok">Принять</button><button class="btn ghost" data-rv="${q.id}" data-st="redo">На повтор</button></span></div>`).join(''):'<p>Очередь пуста.</p>'}
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><label class="switch"><input type="checkbox" id="rt"${S.rating?' checked':''}> Показывать ученикам общий рейтинг класса</label><p class="note">Если выключить, ученик видит только свой прогресс.</p></div>
+ </div></section>`;
+ $('#cls').onchange=e=>{S.cls=e.target.value;save();route()};
+ $('#ssel').onchange=e=>{S.tsel=e.target.value;save();drawS()};
+ $('#rt').onchange=e=>{S.rating=e.target.checked;save()};
+ $('#assign').onsubmit=e=>{e.preventDefault();const m=$('#a-mod').value;S.tasks.push({id:'t'+Date.now(),mod:m,title:TASKT[m],to:$('#a-to').value,due:$('#a-due').value||day(3),created:day(0)});save();route()};
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!==b.dataset.del);save();route()});
+ el.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{S.reviews.find(r=>r.id===b.dataset.rv).status=b.dataset.st;save();route()});
+ const svg=$('#chart');
+ const drawS=()=>{const id=$('#ssel').value,rs=S.results.filter(r=>r.sid===id).sort((a,b)=>a.date<b.date?-1:1);
+  $('#sbars').innerHTML=mods.map(m=>{const a=modAvg(rs,m.id);return `<div class="bar"><span>${m.n}</span><div class="t"><i style="width:${a||0}%"></i></div><em>${a===null?'—':a+'%'}</em></div>`}).join('');
+  const W=svg.clientWidth,H=svg.clientHeight,L=38,R=12,T=12,B=26;if(!W)return;
+  const x=i=>L+(rs.length<2?0:i*(W-L-R)/(rs.length-1)),y=v=>T+(1-v/100)*(H-T-B);
+  const pts=rs.map((r,i)=>[x(i),y(pct(r.score,r.max))]);
+  svg.innerHTML=[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')+
+   (pts.length?`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--blue)"/>`).join('')+`<text x="${L}" y="${H-6}">${fmt(rs[0].date)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${fmt(rs[rs.length-1].date)}</text>`:`<text x="${W/2}" y="${H/2}" text-anchor="middle">Пока нет попыток</text>`)};
+ ro=new ResizeObserver(drawS);ro.observe(svg)}
+
+function admin(el){
+ const classes=[...new Set(S.students.map(s=>s.cls))];
+ const content=[['Буквы алфавита',ALPH.length],['Слоги для чтения',CONS.length*VOW.length],['Слова по слогам',SYLW.length],['Слова словаря',ALLW.length],['Тематические словари',Object.keys(VOC).length],['Аудиокниги',1],['Предложения (грамматика)',GRAM.length],['Задания на письмо',WRITE.length],['Тексты для чтения вслух',SPEAK.length]];
+ const stages=[['Анализ программы','Ждём программы 2–4 классов от автора'],['Методическая модель','После анализа программ'],['Прототип интерфейса','Этот сайт'],['Первая версия (MVP)','Логика показана в прототипе'],['Расширенная диагностика','После проверки на детских голосах'],['Пилотирование','Небольшая группа учеников'],['Масштабирование','3–4 классы, другие школы']];
+ el.innerHTML=`<section class="band mhead"><div class="wrap"><h1>Панель администратора</h1><p class="uz">Administrator paneli</p><div class="kpis"><div><b>1</b><span>школа</span></div><div><b>2</b><span>учителя</span></div><div><b>${classes.length}</b><span>класса</span></div><div><b>${S.students.length}</b><span>учеников</span></div><div><b>${S.tasks.length}</b><span>заданий</span></div><div><b>${S.results.length}</b><span>попыток</span></div></div></div></section>
+ <section class="band"><div class="wrap cols2">
+  <div class="panel"><h2>Учебный контент</h2><table><tbody>${content.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h2>Роли и доступ</h2><div class="scroll"><table class="stack"><thead><tr><th>Роль</th><th>Может</th></tr></thead><tbody><tr><td><b>Ученик</b></td><td>Уроки, игры, задания, свой прогресс</td></tr><tr><td><b>Учитель</b></td><td>Классы, назначение заданий, журнал, проверка ответов, рейтинг</td></tr><tr><td><b>Администратор</b></td><td>Школы, учётные записи, программы и контент, отчёты</td></tr><tr><td><b>Родитель</b></td><td>Под вопросом: прогресс своего ребёнка</td></tr></tbody></table></div><p class="note" style="margin-top:10px">Имена и результаты детей не публикуются; аудиозаписи не сохраняются в прототипе.</p></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap panel"><h2>Этапы разработки</h2><div class="scroll"><table class="stack"><thead><tr><th>Этап</th><th>Название</th><th>Статус</th></tr></thead><tbody>${stages.map(([n,s],i)=>`<tr><td class="n" style="text-align:left">${i+1}</td><td><b>${n}</b></td><td>${i===2?`<span class="tag ok">${s}</span>`:s}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:14px"><button class="btn ghost" id="reset2">Сбросить демо-данные</button></div></div></section>`;
+ $('#reset2').onclick=reset}
+
+function read(el){
+ const box=frame(el,'read','Шаг за шагом: буква → звук → слог → слово → предложение. Нажми на букву или слог — услышишь, как он звучит. Гласные — красные, согласные — синие.');
+ let c='М',v='А';
+ box.innerHTML=`<h2>1. Буквы и звуки</h2><p class="uz">Harflar va tovushlar</p><div class="abc">${[...ALPH].map(l=>`<button class="${'ЪЬ'.includes(l)?'chip sign':VOWELS.includes(l)?'chip vow':'chip'}" data-l="${l}">${l}${l.toLowerCase()}</button>`).join('')}</div>
+ <h2 style="margin-top:32px">2. Собери слог</h2><p class="uz">Bo'g'in tuz</p><div class="cols2" style="align-items:center"><div><div class="row" id="cs">${[...CONS].map(x=>`<button class="chip" data-c="${x}">${x}</button>`).join('')}</div><div class="row" id="vs" style="margin-top:10px">${[...VOW].map(x=>`<button class="chip vow" data-v="${x}">${x}</button>`).join('')}</div></div><div style="text-align:center"><div class="syl" id="syl"></div><button class="btn" id="ss" style="margin-top:10px">Прочитать слог</button></div></div>
+ <h2 style="margin-top:32px">3. Читаем слова по слогам</h2><div style="display:grid;gap:10px">${SYLW.map((w,i)=>`<div class="row">${w.map(s=>`<button class="chip lite" data-s="${s}">${s}</button>`).join('<span>-</span>')}<button class="btn ghost" data-w="${i}">Читать слово</button></div>`).join('')}</div>
+ <h2 style="margin-top:32px">4. Предложения</h2>${SENTS.map(s=>`<p class="row" style="font-size:24px;font-weight:800">${s} <button class="btn ghost" data-t="${s}">Слушать</button></p>`).join('')}
+ <h2 style="margin-top:32px">Проверь себя</h2><p>Послушай слог и выбери, какой ты услышал. 8 заданий.</p><div id="q"></div>`;
+ const showS=()=>{$('#syl').innerHTML=`<span class="cc">${c}</span><span class="vv">${v}</span> <span style="font-size:.6em"><span class="cc">${c.toLowerCase()}</span><span class="vv">${v.toLowerCase()}</span></span>`;box.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('sel',b.dataset.c===c));box.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('sel',b.dataset.v===v))};
+ showS();
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.l)speak(d.l);if(d.c){c=d.c;showS();speak(c+v)}if(d.v){v=d.v;showS();speak(c+v)}if(b.id==='ss')speak(c+v);if(d.s)speak(d.s,.7);if(d.w)speak(SYLW[d.w].join(''),.8);if(d.t)speak(d.t,.8)};
+ const q=$('#q');startBtn(q,'Начать проверку',()=>{
+  const rounds=Array.from({length:8},()=>{const t=pick([...CONS],1)[0]+pick([...VOW],1)[0];const set=new Set([t]);while(set.size<4)set.add((Math.random()<.5?t[0]:pick([...CONS],1)[0])+(Math.random()<.5?t[1]:pick([...VOW],1)[0]));return {prompt:'Какой слог ты услышал?',say:t,opts:shuffle([...set]).map(s=>({l:s,ok:s===t}))}});
+  runQuiz(q,'read',rounds)})}
+
+function vocab(el){
+ const box=frame(el,'vocab','Слово + картинка + озвучивание + пример. Нажми на карточку, чтобы услышать слово и предложение.');
+ let topic=Object.keys(VOC)[0];
+ const draw=()=>{box.innerHTML=`<div class="row">${Object.keys(VOC).map(t=>`<button class="chip ${t===topic?'':'lite'}" data-tp="${t}">${t}</button>`).join('')}</div>
+  <div class="vcards" style="margin-top:16px">${VOC[topic].map((w,i)=>`<button class="vcard" data-i="${i}"><div class="e">${w[1]}</div><b>${w[0]}</b><small>${w[2]}</small><small style="margin-top:4px">${w[3]}</small></button>`).join('')}</div>
+  <h2 style="margin-top:30px">Проверь себя: найди пару</h2><p>Прочитай слово и выбери картинку. 6 заданий по теме «${topic}».</p><div id="q"></div>`;
+  box.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{topic=b.dataset.tp;draw()});
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const w=VOC[topic][b.dataset.i];speak(w[0],.8,()=>setTimeout(()=>speak(w[3],.8),250))});
+  const q=$('#q');startBtn(q,'Начать',()=>runQuiz(q,'vocab',shuffle(VOC[topic]).map(w=>({prompt:`<span class="word">${w[0]}</span>`,after:w[0],opts:shuffle([w,...pick(VOC[topic].filter(x=>x!==w),3)]).map(o=>({l:o[1],ok:o===w}))})),'pics'))};
+ draw()}
+
+function listen(el){
+ const box=frame(el,'listen','Слушай внимательно: платформа назовёт слово, а ты выбери картинку. Можно послушать ещё раз.');
+ startBtn(box,'Начать — включите звук',()=>runQuiz(box,'listen',pick(ALLW,6).map(w=>({prompt:'Что ты услышал? <span class="uz">Nimani eshitding?</span>',say:w[0],opts:shuffle([w,...pick(ALLW.filter(x=>x!==w),3)]).map(o=>({l:o[1],ok:o===w}))})),'pics'))}
+
+function write(el){
+ const box=frame(el,'write','Вставь пропущенную букву. После ответа слово прозвучит целиком.');
+ startBtn(box,'Начать',()=>runQuiz(box,'write',shuffle(WRITE).map(([w,g,l])=>{const e=ALLW.find(x=>x[0]===w)[1];const set=new Set([l]);while(set.size<3)set.add(pick([...VOW.toLowerCase()],1)[0]);return {prompt:`<span class="pic">${e}</span><span class="word">${g}</span>`,after:w,opts:shuffle([...set]).map(x=>({l:x,ok:x===l}))}})))}
+
+function filword(el){
+ const box=frame(el,'filword','Найди 6 животных: слова спрятаны по строкам (слева направо) и по столбцам (сверху вниз). Нажимай на буквы по порядку.');
+ const N=8;let g,place,found=[],selc=[];
+ for(let tries=0;tries<300;tries++){g=Array(N*N).fill('');place={};let ok=true;
+  for(const w of shuffle(FW)){let done=false;for(let a=0;a<150&&!done;a++){const h=Math.random()<.5,r=Math.floor(Math.random()*(h?N:N-w.length+1)),c=Math.floor(Math.random()*(h?N-w.length+1:N)),cells=[...w].map((_,k)=>h?r*N+c+k:(r+k)*N+c);if(cells.every((p,k)=>!g[p]||g[p]===w[k])){cells.forEach((p,k)=>g[p]=w[k]);place[w]=cells;done=true}}if(!done){ok=false;break}}
+  if(ok)break}
+ g=g.map(x=>x||'АБВГДЕИКЛМНОПРСТУ'[Math.floor(Math.random()*17)]);
+ const draw=()=>{const fc={};found.forEach((w,i)=>place[w].forEach(p=>fc[p]=FW.indexOf(w)));
+  box.innerHTML=`<div class="fw"><div class="grid8" id="grid">${g.map((l,i)=>`<button class="cell${fc[i]!==undefined?' f'+fc[i]:''}${selc.includes(i)?' sel':''}" data-p="${i}" aria-label="${l}">${l}</button>`).join('')}</div><div><h3>Найди слова · ${found.length} из ${FW.length}</h3><ul class="wl">${FW.map(w=>`<li class="${found.includes(w)?'got':''}">${w.toLowerCase()} <span class="note">${ALLW.find(x=>x[0].toUpperCase()===w)[1]}</span></li>`).join('')}</ul><div class="row"><button class="btn ghost" id="clr">Снять выделение</button><button class="btn red" id="end">Завершить</button></div></div></div>`;
+  $('#clr').onclick=()=>{selc=[];draw()};$('#end').onclick=()=>finish(box,'filword',found.length,FW.length);
+  box.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(selc.includes(p))return;const nx=[...selc,p];
+   const pre=s=>FW.filter(w=>!found.includes(w)&&s.every((q,k)=>place[w][k]===q));
+   let m=pre(nx);
+   if(!m.length){$('#grid').classList.add('shake');selc=pre([p]).length?[p]:[];setTimeout(draw,300);return}
+   const hit=m.find(w=>place[w].length===nx.length);
+   if(hit){found.push(hit);selc=[];speak(hit);if(found.length===FW.length)return setTimeout(()=>finish(box,'filword',found.length,FW.length),700)}else selc=nx;
+   draw()})};
+ draw()}
+
+function story(el){
+ const box=frame(el,'story','Послушай рассказ. Читаемое предложение подсвечивается. Можно поставить паузу, начать сначала, выбрать скорость или нажать на любое предложение.');
+ let cur=0,playing=false;
+ box.innerHTML=`<div class="panel"><div class="story"><svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="168" rx="80" ry="8" fill="currentColor" opacity=".12"/><path d="M150 140c40-6 40-50 18-60" fill="none" stroke="#8a8fa6" stroke-width="12" stroke-linecap="round"/><ellipse cx="105" cy="128" rx="55" ry="38" fill="#9aa0b8"/><ellipse cx="105" cy="140" rx="34" ry="22" fill="#c4c8d8"/><circle cx="72" cy="80" r="38" fill="#9aa0b8"/><path d="M42 60l-6-38 28 22zM102 60l6-38-28 22z" fill="#9aa0b8"/><path d="M45 52l-3-20 14 12zM99 52l3-20-14 12z" fill="#e6382a" opacity=".6"/><circle cx="58" cy="78" r="6" fill="#151a3a"/><circle cx="86" cy="78" r="6" fill="#151a3a"/><circle cx="60" cy="76" r="2" fill="#fff"/><circle cx="88" cy="76" r="2" fill="#fff"/><path d="M68 90l4 4 4-4z" fill="#e6382a"/><path d="M72 94q-6 6-12 2M72 94q6 6 12 2" stroke="#151a3a" stroke-width="2" fill="none"/><circle cx="150" cy="150" r="16" fill="#ffc533"/><path d="M136 144q14 6 28 0" stroke="#e6382a" stroke-width="3" fill="none"/></svg>
+  <div><h2>Котёнок Мурзик</h2><div class="lines" id="ln">${STORY.map((s,i)=>`<p data-i="${i}">${s}</p>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pl">Слушать</button><button class="btn ghost" id="rs">Сначала</button><label class="f">Скорость<select id="rate"><option value=".6">медленно</option><option value=".8" selected>обычно</option><option value="1">быстро</option></select></label></div></div></div></div>
+  <h2 style="margin-top:28px">Вопросы после прослушивания</h2><p class="uz">Tinglagandan keyin savollar</p><div id="q"></div>`;
+ const lines=box.querySelectorAll('#ln p'),pl=$('#pl');
+ const hl=i=>lines.forEach((p,k)=>p.classList.toggle('on',k===i));
+ const stop=()=>{token++;playing=false;if(hasTTS)speechSynthesis.cancel();pl.textContent='Продолжить'};
+ const play=i=>{const my=++token;playing=true;pl.textContent='Пауза';
+  const step=k=>{if(my!==token)return;if(k>=STORY.length){playing=false;cur=0;hl(-1);pl.textContent='Слушать ещё раз';return}cur=k;hl(k);speak(STORY[k],+$('#rate').value,()=>{if(my===token)setTimeout(()=>step(k+1),350)})};step(i)};
+ pl.onclick=()=>playing?stop():play(cur);
+ $('#rs').onclick=()=>{cur=0;play(0)};
+ lines.forEach(p=>p.onclick=()=>{cur=+p.dataset.i;play(cur)});
+ const q=$('#q');startBtn(q,'Ответить на вопросы',()=>{stop();runQuiz(q,'story',SQ.map(([t,o])=>({prompt:`<b>${t}</b>`,opts:shuffle(o).map(x=>({l:x,ok:x===o[0]}))})),'txt')})}
+
+function grammar(el){
+ const box=frame(el,'grammar','Нажимай на слова по порядку, чтобы получилось правильное предложение. Нажми на слово в строке, чтобы убрать его.');
+ let i=0,score=0;
+ const next=()=>{if(i>=GRAM.length)return finish(box,'grammar',score,GRAM.length);
+  const words=GRAM[i].replace('.','').split(' ');let pool;do{pool=shuffle(words.map((w,k)=>({w,k})))}while(pool.map(x=>x.w).join()===words.join());let ans=[],checked=false;
+  const draw=()=>{box.innerHTML=`<div class="ex"><div class="qhead"><span>${i+1} из ${GRAM.length}</span><div class="prog"><i style="width:${i/GRAM.length*100}%"></i></div></div><p class="uz" style="margin-top:14px">Gap tuz</p><div class="zone" id="ans">${ans.map((x,k)=>`<button class="chip" data-a="${k}">${x.w}</button>`).join('')||'<span class="note">Здесь появится предложение</span>'}</div><div class="row">${pool.map((x,k)=>ans.includes(x)?'':`<button class="chip lite" data-p="${k}">${x.w}</button>`).join('')}</div><div class="row" style="margin-top:16px">${checked?'<button class="btn red" id="nx">Дальше</button>':`<button class="btn" id="ck"${ans.length<words.length?' disabled':''}>Проверить</button>`}</div><div id="msg"></div></div>`;
+   box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(checked)return;ans.push(pool[b.dataset.p]);draw()});
+   box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(checked)return;ans.splice(+b.dataset.a,1);draw()});
+   if(checked){$('#nx').onclick=()=>{i++;next()};return}
+   $('#ck').onclick=()=>{checked=true;const ok=ans.map(x=>x.w).join(' ')===words.join(' ');if(ok)score++;draw();$('#msg').innerHTML=ok?'<p class="msg ok">Верно! Молодец!</p>':`<p class="msg bad">Почти! Правильно: ${GRAM[i]}</p>`;speak(GRAM[i],.8)}};
+  draw()};
+ next()}
+
+function speak_(el){
+ const box=frame(el,'speak','Прочитай предложение вслух. Платформа распознает речь и сверит слова. Это подсказка: окончательно ответ проверяет учитель. Акцент — не ошибка.');
+ let k=0;
+ const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z\s-]/g,' ').split(/\s+/).filter(Boolean);
+ const draw=()=>{box.innerHTML=`<div class="ex"><div class="row">${SPEAK.map((s,i)=>`<button class="chip ${i===k?'':'lite'}" data-k="${i}">${i+1}</button>`).join('')}</div><p class="word" style="margin:24px 0 16px">${SPEAK[k]}</p><div class="row"><button class="btn ghost" id="smp">Послушать образец</button>${SR?'<button class="btn red" id="mic">Прочитать вслух</button>':''}</div>${SR?'':'<p class="panel" style="margin-top:16px">В этом браузере распознавание речи недоступно. Оно работает в Google Chrome на компьютере и Android с доступом к микрофону. Можно слушать образец и повторять.</p>'}<div id="res" style="margin-top:18px"></div><p class="note" style="margin-top:14px">Голос не записывается и не сохраняется — учитель получает только распознанный текст.</p></div>`;
+  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()});
+  $('#smp').onclick=()=>speak(SPEAK[k],.8);
+  if(!SR)return;
+  $('#mic').onclick=()=>{const res=$('#res'),mic=$('#mic');try{rec?.abort()}catch(e){}
+   rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;
+   mic.disabled=true;mic.textContent='Слушаю…';res.innerHTML='';
+   rec.onresult=e=>{const a=e.results[0][0],heard=norm(a.transcript),exp=norm(SPEAK[k]),left=heard.slice();let ok=0;
+    const marks=exp.map(w=>{const j=left.indexOf(w);if(j>=0){left.splice(j,1);ok++;return `<span class="y">${w}</span>`}return `<span class="n">${w}</span>`});
+    const acc=pct(ok,exp.length),conf=Math.round((a.confidence||0)*100);
+    res.innerHTML=`<div class="said">${marks.join('')}</div><p>Распознано: «${esc(a.transcript)}»</p><p><b>Совпадение слов: ${acc}%</b>${conf?` · уверенность распознавания ${conf}%`:''}</p><p class="hwnote">${acc===100?'Отлично! Ответ отправлен учителю.':'Красным — слова, которые платформа не услышала. Ответ отправлен учителю на проверку.'}</p>`;
+    S.results.push({sid:S.me,mod:'speak',score:ok,max:exp.length,date:day(0),task:null});
+    S.reviews.push({id:'r'+Date.now(),sid:S.me,text:SPEAK[k],heard:a.transcript,acc,conf,date:day(0),status:'new'});save()};
+   rec.onerror=e=>{res.innerHTML=`<p class="msg bad">${e.error==='not-allowed'||e.error==='service-not-allowed'?'Нет доступа к микрофону. Разрешите микрофон в браузере.':e.error==='no-speech'?'Не слышно голоса. Попробуй ещё раз, говори громче.':'Не получилось распознать. Попробуй ещё раз.'}</p>`};
+   rec.onend=()=>{mic.disabled=false;mic.textContent='Прочитать вслух'};
+   try{rec.start()}catch(e){rec.onend()}}};
+ draw()}
+
+/* ---------- router ---------- */
+const views={home,student,teacher,admin,read,vocab,listen,write,filword,story,grammar,speak:speak_};
+function route(){
+ token++;if(hasTTS)speechSynthesis.cancel();try{rec?.abort()}catch(e){}ro?.disconnect();ro=null;
+ const h=location.hash.slice(1)||'home',fn=views[h]||home;
+ active=pending;pending=null;
+ const app=$('#app');app.innerHTML='';fn(app);
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===h||(a.dataset.n==='student'&&MODS.some(m=>m.id===h))));
+ window.scrollTo(0,0)}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function reset(){S=seed();save();route()}
+$('#reset').onclick=reset;
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
